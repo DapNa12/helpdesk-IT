@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /dashboard
+Disallow: /login
+Disallow: /profil
+
+Sitemap: http://localhost/sitemap.xml
