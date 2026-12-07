@@ -160,6 +160,37 @@ class AiChatTest extends TestCase
         $this->assertStringContainsString(config('helpdesk.support_phone'), $response->json('reply'));
     }
 
+    public function test_ai_chat_routes_express_mode_key_to_aiplatform_endpoint(): void
+    {
+        config()->set('services.gemini.api_key', 'AQ.FakeExpressModeKey123');
+        config()->set('services.gemini.base_url', null);
+        config()->set('services.gemini.model', 'gemini-2.5-flash');
+
+        Http::fake([
+            'https://aiplatform.googleapis.com/*' => Http::response([
+                'candidates' => [
+                    [
+                        'content' => [
+                            'parts' => [
+                                ['text' => 'Silakan restart printer Anda terlebih dahulu.'],
+                            ],
+                        ],
+                    ],
+                ],
+            ], 200),
+        ]);
+
+        $this->postJson(route('ai.chat'), [
+            'message' => 'Printer tidak bisa mencetak',
+        ])
+            ->assertOk()
+            ->assertJsonPath('source', 'gemini')
+            ->assertJsonPath('reply', 'Silakan restart printer Anda terlebih dahulu.');
+
+        Http::assertSent(fn (ClientRequest $request) => $request->hasHeader('x-goog-api-key', 'AQ.FakeExpressModeKey123')
+            && $request->url() === 'https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent');
+    }
+
     public function test_ai_chat_falls_back_when_gemini_returns_error(): void
     {
         Article::create([

@@ -50,10 +50,8 @@ class AiHelpdeskService
         }
 
         $model = trim((string) config('services.gemini.model', 'gemini-2.5-flash'));
-        $baseUrl = rtrim((string) config('services.gemini.base_url', 'https://generativelanguage.googleapis.com/v1beta'), '/');
         $timeout = max(5, (int) config('services.gemini.timeout', 20));
-
-        $endpoint = "{$baseUrl}/models/{$model}:generateContent";
+        $endpoint = $this->buildEndpoint($apiKey, $model);
 
         try {
             $http = Http::withHeaders([
@@ -82,6 +80,7 @@ class AiHelpdeskService
             if (! $response->successful()) {
                 Log::warning('Gemini API returned non-success status', [
                     'status' => $response->status(),
+                    'body' => Str::limit($response->body(), 300),
                 ]);
 
                 return $this->fallbackReply($articles, $articleLinks, 'api_error');
@@ -252,6 +251,20 @@ class AiHelpdeskService
         $bundled = CaBundle::getBundledCaBundlePath();
 
         return is_file($bundled) ? $bundled : null;
+    }
+
+    private function buildEndpoint(string $apiKey, string $model): string
+    {
+        $configuredBase = trim((string) config('services.gemini.base_url'));
+        if ($configuredBase !== '') {
+            return rtrim($configuredBase, '/')."/models/{$model}:generateContent";
+        }
+
+        if (str_starts_with($apiKey, 'AQ.')) {
+            return "https://aiplatform.googleapis.com/v1/publishers/google/models/{$model}:generateContent";
+        }
+
+        return "https://generativelanguage.googleapis.com/v1beta/models/{$model}:generateContent";
     }
 
     /**
