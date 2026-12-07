@@ -1,4 +1,4 @@
-<div class="ai-chat-widget d-print-none" id="aiChatWidget" data-endpoint="{{ route('ai.chat') }}">
+<div class="ai-chat-widget d-print-none" id="aiChatWidget" data-endpoint="{{ route('ai.chat', [], false) }}">
     <button type="button"
             class="ai-chat-fab"
             id="aiChatToggle"

@@ -44,6 +44,7 @@ class AiChatTest extends TestCase
         $this->get('/')
             ->assertOk()
             ->assertSee('id="aiChatWidget"', false)
+            ->assertSee('data-endpoint="/api/ai-chat"', false)
             ->assertSee('Tanya Asisten IT');
     }
 
