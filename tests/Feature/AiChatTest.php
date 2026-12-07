@@ -161,13 +161,14 @@ class AiChatTest extends TestCase
         $this->assertStringContainsString(config('helpdesk.support_phone'), $response->json('reply'));
     }
 
-    public function test_ai_chat_routes_express_mode_key_to_aiplatform_endpoint(): void
+    public function test_ai_chat_falls_back_from_ai_studio_to_aiplatform_for_aq_keys(): void
     {
         config()->set('services.gemini.api_key', 'AQ.FakeExpressModeKey123');
         config()->set('services.gemini.base_url', null);
         config()->set('services.gemini.model', 'gemini-2.5-flash');
 
         Http::fake([
+            'https://generativelanguage.googleapis.com/*' => Http::response(['error' => ['code' => 403]], 403),
             'https://aiplatform.googleapis.com/*' => Http::response([
                 'candidates' => [
                     [

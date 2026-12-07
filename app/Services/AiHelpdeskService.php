@@ -51,7 +51,20 @@ class AiHelpdeskService
 
         $model = trim((string) config('services.gemini.model', 'gemini-2.5-flash'));
         $timeout = max(5, (int) config('services.gemini.timeout', 20));
-        $endpoint = $this->buildEndpoint($apiKey, $model);
+        $endpoints = $this->buildCandidateEndpoints($apiKey, $model);
+
+        $payload = [
+            'systemInstruction' => [
+                'parts' => [
+                    ['text' => $this->buildSystemInstruction()],
+                ],
+            ],
+            'contents' => $this->buildContents($question, $history, $articles),
+            'generationConfig' => [
+                'temperature' => 0.2,
+                'maxOutputTokens' => 700,
+            ],
+        ];
 
         try {
             $http = Http::withHeaders([
@@ -64,23 +77,26 @@ class AiHelpdeskService
                 $http = $http->withOptions(['verify' => $caBundle]);
             }
 
-            $response = $http->post($endpoint, [
-                    'systemInstruction' => [
-                        'parts' => [
-                            ['text' => $this->buildSystemInstruction()],
-                        ],
-                    ],
-                    'contents' => $this->buildContents($question, $history, $articles),
-                    'generationConfig' => [
-                        'temperature' => 0.2,
-                        'maxOutputTokens' => 700,
-                    ],
-                ]);
+            $response = null;
+            foreach ($endpoints as $index => $endpoint) {
+                $response = $http->post($endpoint, $payload);
 
-            if (! $response->successful()) {
+                if ($response->successful()) {
+                    break;
+                }
+
+                $hasFallbackEndpoint = $index < count($endpoints) - 1;
+                if ($hasFallbackEndpoint && in_array($response->status(), [401, 403, 404], true)) {
+                    continue;
+                }
+
+                break;
+            }
+
+            if (! $response || ! $response->successful()) {
                 Log::warning('Gemini API returned non-success status', [
-                    'status' => $response->status(),
-                    'body' => Str::limit($response->body(), 300),
+                    'status' => $response?->status(),
+                    'body' => Str::limit((string) $response?->body(), 300),
                 ]);
 
                 return $this->fallbackReply($articles, $articleLinks, 'api_error');
@@ -253,18 +269,24 @@ class AiHelpdeskService
         return is_file($bundled) ? $bundled : null;
     }
 
-    private function buildEndpoint(string $apiKey, string $model): string
+    /**
+     * @return array<int, string>
+     */
+    private function buildCandidateEndpoints(string $apiKey, string $model): array
     {
         $configuredBase = trim((string) config('services.gemini.base_url'));
         if ($configuredBase !== '') {
-            return rtrim($configuredBase, '/')."/models/{$model}:generateContent";
+            return [rtrim($configuredBase, '/')."/models/{$model}:generateContent"];
         }
 
         if (str_starts_with($apiKey, 'AQ.')) {
-            return "https://aiplatform.googleapis.com/v1/publishers/google/models/{$model}:generateContent";
+            return [
+                "https://generativelanguage.googleapis.com/v1beta/models/{$model}:generateContent",
+                "https://aiplatform.googleapis.com/v1/publishers/google/models/{$model}:generateContent",
+            ];
         }
 
-        return "https://generativelanguage.googleapis.com/v1beta/models/{$model}:generateContent";
+        return ["https://generativelanguage.googleapis.com/v1beta/models/{$model}:generateContent"];
     }
 
     /**
