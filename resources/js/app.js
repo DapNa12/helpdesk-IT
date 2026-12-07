@@ -592,6 +592,8 @@ function initAiChat() {
 
     const setOpen = (open, focusInput = true) => {
         panel.hidden = !open;
+        toggleBtn.hidden = open;
+        widget.classList.toggle('is-open', open);
         toggleBtn.setAttribute('aria-expanded', String(open));
         try {
             sessionStorage.setItem(STORAGE_OPEN_KEY, open ? '1' : '0');

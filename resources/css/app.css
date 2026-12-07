@@ -2285,6 +2285,10 @@ mark {
     transform: translateY(0);
 }
 
+.ai-chat-fab[hidden] {
+    display: none !important;
+}
+
 .ai-chat-fab-icon {
     display: inline-flex;
     align-items: center;
@@ -2298,7 +2302,7 @@ mark {
 
 .ai-chat-panel {
     width: min(400px, calc(100vw - 1.5rem));
-    height: min(560px, calc(100vh - 6rem));
+    height: min(560px, calc(100vh - 2.5rem));
     display: flex;
     flex-direction: column;
     background: var(--rs-surface);

@@ -21,11 +21,11 @@ class DemoSeederTest extends TestCase
         $articleCount = Article::count();
         $ratingCount = ArticleRating::count();
 
-        $this->assertSame(43, $articleCount);
-        $this->assertSame(43, Article::published()->count());
+        $this->assertSame(53, $articleCount);
+        $this->assertSame(53, Article::published()->count());
         $this->assertSame(3, User::count());
         $this->assertSame(5, Category::count());
-        $this->assertSame(92, Tag::count());
+        $this->assertSame(112, Tag::count());
         $this->assertSame(0, Article::doesntHave('tags')->count());
         $this->assertDatabaseHas('articles', [
             'slug' => 'proyektor-ruang-meeting-tidak-menampilkan-layar',
@@ -40,7 +40,7 @@ class DemoSeederTest extends TestCase
 
         $this->assertSame($articleCount, Article::count());
         $this->assertSame($ratingCount, ArticleRating::count());
-        $this->assertSame(92, Tag::count());
+        $this->assertSame(112, Tag::count());
         $this->assertSame(0, Article::doesntHave('tags')->count());
     }
 }

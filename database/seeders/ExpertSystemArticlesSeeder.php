@@ -558,6 +558,216 @@ class ExpertSystemArticlesSeeder extends Seeder
                     <p>Jika harddisk memuat dokumen rekam medis arsip lama dan memerlukan penyelamatan data (data recovery) darurat oleh staf IT.</p>
                 ',
             ],
+            [
+                'title' => 'Antrean Cetak Printer Macet (Print Queue Stuck) dan Tidak Mau Dihapus',
+                'category' => 'printer',
+                'author' => $staff1,
+                'excerpt' => 'Langkah cepat membersihkan dokumen cetak yang nyangkut di antrean printer Windows agar printer kembali bisa dipakai.',
+                'views' => 290,
+                'tags' => 'printer, antrean cetak, spooler, windows',
+                'content' => '
+                    <p>Dokumen yang terus berstatus "Deleting" atau "Error - Printing" di antrean cetak akan menahan seluruh dokumen berikutnya. Bersihkan antrean dengan cara aman berikut.</p>
+                    <h3>1. Batalkan Semua Dokumen di Antrean Printer</h3>
+                    <p>Buka ikon printer di pojok kanan bawah taskbar (atau melalui <strong>Control Panel &gt; Devices and Printers</strong>), klik menu <strong>Printer</strong>, lalu pilih <strong>Cancel All Documents</strong>.</p>
+                    <h3>2. Matikan Printer Sejenak</h3>
+                    <p>Matikan tombol daya printer dan tunggu 10 detik agar memori buffer di dalam printer ikut terhapus.</p>
+                    <h3>3. Restart Layanan Print Spooler Windows</h3>
+                    <p>Tekan <strong>Windows + R</strong>, ketik <code>services.msc</code> lalu tekan Enter. Cari layanan bernama <strong>Print Spooler</strong>, klik kanan lalu pilih <strong>Restart</strong>.</p>
+                    <h3>4. Nyalakan Kembali Printer dan Coba Cetak Ulang</h3>
+                    <p>Hidupkan printer kembali dan coba cetak satu halaman uji. Pastikan ukuran kertas di aplikasi sesuai dengan kertas di baki printer.</p>
+                    <h3>5. Kapan Harus Menghubungi IT</h3>
+                    <p>Jika dokumen tetap macet setelah Print Spooler di-restart atau muncul pesan akses ditolak saat menghapus antrean, hubungi staf IT.</p>
+                ',
+            ],
+            [
+                'title' => 'Printer Jaringan / Sharing Tidak Bisa Diakses dari Komputer Lain',
+                'category' => 'printer',
+                'author' => $staff2,
+                'excerpt' => 'Panduan memeriksa printer sharing antar komputer ruangan yang gagal mencetak atau muncul error Access Denied.',
+                'views' => 245,
+                'tags' => 'printer, sharing, jaringan, access denied',
+                'content' => '
+                    <p>Satu printer yang dipakai bersama dalam satu ruangan sering gagal mencetak jika komputer induk sedang mati atau koneksi jaringan berubah.</p>
+                    <h3>1. Pastikan Komputer Induk Printer Menyala</h3>
+                    <p>Printer sharing membutuhkan komputer utama (tempat kabel USB printer tertancap) dalam kondisi menyala dan tidak dalam mode <em>Sleep</em>.</p>
+                    <h3>2. Cek Koneksi Jaringan Kedua Komputer</h3>
+                    <p>Pastikan komputer induk dan komputer pengguna terhubung ke jaringan lokal (LAN/WiFi) yang sama dan tidak terputus.</p>
+                    <h3>3. Periksa Status Sharing di Komputer Induk</h3>
+                    <p>Buka <strong>Devices and Printers</strong> di komputer induk, klik kanan printer &gt; <strong>Printer properties &gt; Sharing</strong>, pastikan opsi <strong>Share this printer</strong> tercentang.</p>
+                    <h3>4. Hapus dan Sambungkan Ulang Printer Sharing</h3>
+                    <p>Jika muncul error koneksi atau nama komputer induk berubah, hapus printer lama lalu sambungkan ulang lewat alamat jaringan komputer induk.</p>
+                    <h3>5. Kapan Harus Menghubungi IT</h3>
+                    <p>Jika muncul pesan error <code>0x0000011b</code> atau <code>Access Denied</code> setelah pembaruan Windows, segera hubungi tim IT untuk penyesuaian konfigurasi driver/registry.</p>
+                ',
+            ],
+            [
+                'title' => 'Suara Audio dan Mikrofon Laptop Tidak Keluar Saat Meeting Online',
+                'category' => 'komputer-pc',
+                'author' => $staff1,
+                'excerpt' => 'Solusi cepat mengatasi speaker bisu atau mikrofon tidak terdengar di Zoom, Google Meet, dan Microsoft Teams.',
+                'views' => 310,
+                'tags' => 'audio, mikrofon, laptop, zoom',
+                'content' => '
+                    <p>Kendala suara tidak keluar atau mikrofon mati saat rapat daring sering kali disebabkan oleh pemilihan perangkat audio yang keliru atau izin mikrofon yang belum aktif.</p>
+                    <h3>1. Cek Volume Utama dan Tombol Mute Fisik</h3>
+                    <p>Klik ikon speaker di pojok kanan bawah taskbar Windows, pastikan tidak dalam posisi <em>Mute</em> (tanda silang) dan geser volume minimal 60%.</p>
+                    <h3>2. Pilih Perangkat Output &amp; Input yang Benar</h3>
+                    <p>Klik panah kecil di sebelah pengatur volume atau masuk ke pengaturan audio Zoom/Meet, lalu pastikan speaker dan mikrofon mengarah ke perangkat yang sedang dipakai (misal <em>Realtek Audio</em> atau headset Anda).</p>
+                    <h3>3. Periksa Izin Mikrofon di Windows</h3>
+                    <p>Buka <strong>Settings &gt; Privacy &amp; security &gt; Microphone</strong>, pastikan <strong>Microphone access</strong> dan izin untuk aplikasi meeting/browser dalam status <strong>On</strong>.</p>
+                    <h3>4. Cabut dan Pasang Ulang Headset</h3>
+                    <p>Jika memakai headset USB atau jack 3.5mm, cabut lalu colokkan ulang dengan rapat, kemudian keluar dan masuk kembali ke ruang meeting.</p>
+                    <h3>5. Kapan Harus Menghubungi IT</h3>
+                    <p>Jika perangkat audio tidak muncul sama sekali di daftar Windows atau berstatus silang merah, hubungi staf IT untuk instalasi ulang driver audio.</p>
+                ',
+            ],
+            [
+                'title' => 'Laptop Tidak Mengisi Daya (Plugged In Not Charging) atau Baterai Cepat Habis',
+                'category' => 'komputer-pc',
+                'author' => $staff2,
+                'excerpt' => 'Langkah pemeriksaan adaptor charger, kabel power, dan kesehatan baterai laptop sebelum mengganti unit.',
+                'views' => 270,
+                'tags' => 'baterai, charger, laptop, hardware',
+                'content' => '
+                    <p>Ikon baterai menunjukkan kabel tercolok tetapi persentase baterai tidak bertambah atau justru turun? Lakukan pengecekan berikut dengan aman.</p>
+                    <h3>1. Pastikan Stopkontak dan Sambungan Adaptor Rapat</h3>
+                    <p>Periksa sambungan kabel power di stopkontak dinding, bagian tengah kotak adaptor charger, serta colokan DC/USB-C ke bodi laptop.</p>
+                    <h3>2. Periksa Lampu Indikator Charger</h3>
+                    <p>Lihat apakah lampu LED pada adaptor atau samping port charger laptop menyala. Coba colokkan ke stopkontak lain untuk memastikan listrik mengalir.</p>
+                    <h3>3. Kurangi Beban Sementara dan Restart Laptop</h3>
+                    <p>Tutup aplikasi berat, lepaskan perangkat USB yang tidak dipakai, lalu restart laptop untuk menyegarkan sistem manajemen daya (ACPI).</p>
+                    <h3>4. Cek Suhu Adaptor dan Baterai</h3>
+                    <p>Jika baterai terasa sangat panas atau bagian bawah laptop menggembung, segera matikan laptop dan cabut charger demi keselamatan.</p>
+                    <h3>5. Kapan Harus Menghubungi IT</h3>
+                    <p>Jika charger tidak menyala di semua stopkontak atau baterai tetap 0% saat kabel dicabut, segera laporkan ke tim IT untuk pengecekan adaptor atau penggantian baterai.</p>
+                ',
+            ],
+            [
+                'title' => 'Browser Muncul ERR_CONNECTION_TIMED_OUT Saat Membuka Aplikasi Web Internal',
+                'category' => 'jaringan',
+                'author' => $staff1,
+                'excerpt' => 'Cara mengatasi halaman web kantor atau SIMRS yang gagal dimuat karena timeout atau cache DNS bermasalah.',
+                'views' => 305,
+                'tags' => 'browser, timeout, jaringan, dns',
+                'content' => '
+                    <p>Pesan <code>ERR_CONNECTION_TIMED_OUT</code> atau <code>This site can\'t be reached</code> menandakan browser gagal menerima balasan dari server tujuan tepat waktu.</p>
+                    <h3>1. Cek Koneksi Jaringan Komputer</h3>
+                    <p>Pastikan kabel LAN atau WiFi kantor terhubung dengan baik dan coba buka halaman intranet lain untuk memastikan bukan hanya satu komputer yang putus.</p>
+                    <h3>2. Muat Ulang Paksa dan Bersihkan Cache Browser</h3>
+                    <p>Tekan <strong>Ctrl + Shift + R</strong> untuk memuat ulang halaman tanpa cache lama. Jika belum berhasil, bersihkan cache dan cookies browser untuk situs tersebut.</p>
+                    <h3>3. Pastikan Alamat URL Menggunakan HTTPS / Port yang Benar</h3>
+                    <p>Periksa kembali apakah alamat situs yang diketik sudah sesuai dengan bookmark resmi dari tim IT (termasuk awalan <code>https://</code>).</p>
+                    <h3>4. Nonaktifkan VPN atau Proxy yang Tidak Perlu</h3>
+                    <p>Jika menggunakan komputer internal kantor, pastikan tidak ada VPN pihak ketiga atau ekstensi proxy aktif yang membelokkan akses jaringan lokal.</p>
+                    <h3>5. Kapan Harus Menghubungi IT</h3>
+                    <p>Jika semua komputer di ruangan memunculkan error timeout yang sama ke server internal, segera hubungi staf IT karena kemungkinan layanan server atau jalur jaringan sedang gangguan.</p>
+                ',
+            ],
+            [
+                'title' => 'VPN Kantor Tidak Bisa Terhubung dari Luar Gedung',
+                'category' => 'jaringan',
+                'author' => $staff2,
+                'excerpt' => 'Panduan dasar memeriksa koneksi internet, kredensial akun, dan aplikasi VPN saat akses remote gagal.',
+                'views' => 225,
+                'tags' => 'vpn, remote, jaringan, akun',
+                'content' => '
+                    <p>Saat mengakses sistem kerja dari luar gedung melalui VPN, kegagalan koneksi umumnya berasal dari internet lokal, salah kata sandi, atau waktu perangkat yang tidak sinkron.</p>
+                    <h3>1. Pastikan Internet Lokal Stabil</h3>
+                    <p>Coba buka situs umum terlebih dahulu. Koneksi tethering atau WiFi publik yang memblokir port tertentu dapat membuat VPN gagal tersambung.</p>
+                    <h3>2. Periksa Username, Password, dan Kode OTP</h3>
+                    <p>Pastikan tombol Caps Lock tidak aktif saat mengetik password dan masukkan kode autentikasi dua langkah (jika ada) sebelum kedaluwarsa.</p>
+                    <h3>3. Sinkronkan Jam dan Tanggal Laptop</h3>
+                    <p>Jam sistem yang meleset dapat membuat sertifikat keamanan VPN ditolak. Aktifkan <strong>Set time automatically</strong> di pengaturan tanggal Windows.</p>
+                    <h3>4. Restart Aplikasi VPN Client</h3>
+                    <p>Putuskan koneksi yang menggantung, tutup penuh aplikasi VPN dari system tray, lalu buka kembali dan coba hubungkan ulang.</p>
+                    <h3>5. Kapan Harus Menghubungi IT</h3>
+                    <p>Jika muncul pesan sertifikat kedaluwarsa atau akun terkunci setelah beberapa kali gagal login, hubungi staf IT untuk pembaruan profil VPN.</p>
+                ',
+            ],
+            [
+                'title' => 'Microsoft Excel atau Word Not Responding Saat Membuka File Laporan',
+                'category' => 'software-sistem-operasi',
+                'author' => $staff1,
+                'excerpt' => 'Langkah aman menyelamatkan dokumen dan mengatasi aplikasi Office yang tiba-tiba macet atau crash.',
+                'views' => 340,
+                'tags' => 'excel, word, office, performa',
+                'content' => '
+                    <p>File laporan berukuran besar dengan banyak rumus atau gambar sering membuat Microsoft Excel maupun Word berhenti merespons sementara.</p>
+                    <h3>1. Tunggu Sebentar Sebelum Menutup Paksa</h3>
+                    <p>Jika sedang membuka file besar atau menghitung ulang rumus, tunggu 1-2 menit agar proses selesai dan data yang belum tersimpan tidak hilang.</p>
+                    <h3>2. Tutup Paksa Melalui Task Manager Jika Benar-Benar Macet</h3>
+                    <p>Tekan <strong>Ctrl + Shift + Esc</strong>, pilih Microsoft Excel/Word yang berstatus <em>Not Responding</em>, lalu klik <strong>End Task</strong>.</p>
+                    <h3>3. Pulihkan Dokumen dari AutoRecover</h3>
+                    <p>Saat aplikasi dibuka kembali, periksa panel <strong>Document Recovery</strong> di sebelah kiri layar untuk menyimpan versi terakhir dokumen Anda.</p>
+                    <h3>4. Coba Buka dalam Safe Mode Office</h3>
+                    <p>Tahan tombol <strong>Ctrl</strong> sambil mengklik ganda ikon Excel/Word hingga muncul pertanyaan Safe Mode, lalu pilih <strong>Yes</strong> untuk melewati add-in yang bermasalah.</p>
+                    <h3>5. Kapan Harus Menghubungi IT</h3>
+                    <p>Jika error muncul pada semua file atau aplikasi meminta aktivasi lisensi ulang, laporkan ke tim IT untuk perbaikan instalasi Office.</p>
+                ',
+            ],
+            [
+                'title' => 'Penyimpanan Drive C Penuh: Cara Membersihkan File Aman Tanpa Hapus Data Kerja',
+                'category' => 'software-sistem-operasi',
+                'author' => $staff2,
+                'excerpt' => 'Panduan mengosongkan ruang disk Drive C yang merah penuh agar Windows dan aplikasi kerja tidak macet.',
+                'views' => 390,
+                'tags' => 'storage, drive c, windows, performa',
+                'content' => '
+                    <p>Drive C yang hampir penuh (berwarna merah di File Explorer) membuat komputer sangat lambat, gagal menyimpan file, dan gagal memperbarui aplikasi.</p>
+                    <h3>1. Kosongkan Recycle Bin</h3>
+                    <p>Klik kanan ikon <strong>Recycle Bin</strong> di desktop lalu pilih <strong>Empty Recycle Bin</strong> jika yakin file di dalamnya sudah tidak diperlukan.</p>
+                    <h3>2. Hapus File Sementara via Disk Cleanup</h3>
+                    <p>Buka Start Menu, ketik <strong>Disk Cleanup</strong>, pilih drive <strong>C:</strong>, centang <em>Temporary files</em>, <em>Downloaded Program Files</em>, dan <em>Thumbnails</em>, lalu klik OK.</p>
+                    <h3>3. Pindahkan File Besar dari Folder Downloads</h3>
+                    <p>Periksa folder <strong>Downloads</strong> dan <strong>Desktop</strong>. Pindahkan file PDF, video, atau installer besar yang masih dipakai ke drive D: atau penyimpanan bersama.</p>
+                    <h3>4. Jangan Menghapus Folder Windows atau Program Files</h3>
+                    <p>Hindari menghapus isi folder <code>C:\Windows</code> atau <code>C:\Program Files</code> secara manual karena dapat merusak sistem operasi.</p>
+                    <h3>5. Kapan Harus Menghubungi IT</h3>
+                    <p>Jika ruang kosong masih di bawah 5 GB setelah pembersihan, hubungi staf IT untuk pengecekan ukuran log sistem atau penambahan kapasitas disk.</p>
+                ',
+            ],
+            [
+                'title' => 'Webcam atau Kamera Laptop Tidak Terdeteksi Saat Rapat Online',
+                'category' => 'perangkat-lainnya',
+                'author' => $staff1,
+                'excerpt' => 'Solusi mengatasi layar kamera hitam atau pesan No Camera Found pada laptop dan webcam USB.',
+                'views' => 215,
+                'tags' => 'webcam, kamera, zoom, perangkat',
+                'content' => '
+                    <p>Kamera yang tidak muncul saat telekonferensi atau rapat daring sering kali hanya tertutup penutup fisik atau terblokir pengaturan privasi Windows.</p>
+                    <h3>1. Periksa Penutup Kamera Fisik (Privacy Shutter)</h3>
+                    <p>Banyak laptop kerja memiliki penggeser kecil di atas lensa kamera atau tombol pintas kamera di baris atas keyboard (ikon kamera dicoret). Pastikan penutupnya terbuka.</p>
+                    <h3>2. Aktifkan Izin Kamera di Pengaturan Windows</h3>
+                    <p>Buka <strong>Settings &gt; Privacy &amp; security &gt; Camera</strong>, lalu pastikan akses kamera utama dan akses untuk aplikasi meeting/browser dalam kondisi aktif.</p>
+                    <h3>3. Tutup Aplikasi Lain yang Sedang Memakai Kamera</h3>
+                    <p>Kamera hanya bisa dipakai satu aplikasi dalam satu waktu. Tutup tab browser atau aplikasi lain yang masih membuka kamera.</p>
+                    <h3>4. Cek Koneksi Webcam Eksternal</h3>
+                    <p>Jika memakai webcam USB tambahan, cabut dan pindahkan ke port USB lain yang langsung terhubung ke komputer (hindari USB hub tanpa daya).</p>
+                    <h3>5. Kapan Harus Menghubungi IT</h3>
+                    <p>Jika kamera tidak muncul di aplikasi Camera bawaan Windows dengan kode error <code>0xA00F4244</code>, hubungi tim IT untuk pemeriksaan driver atau perangkat.</p>
+                ',
+            ],
+            [
+                'title' => 'Smart Card Reader atau Pad Tanda Tangan Elektronik Tidak Terbaca di Loket',
+                'category' => 'perangkat-lainnya',
+                'author' => $staff2,
+                'excerpt' => 'Langkah pemeriksaan cepat perangkat card reader dan signature pad USB di meja administrasi atau loket layanan.',
+                'views' => 195,
+                'tags' => 'card reader, usb, loket, perangkat',
+                'content' => '
+                    <p>Perangkat pembaca kartu pintar atau pad tanda tangan elektronik di loket yang tidak merespons dapat mengganggu antrean pelayanan.</p>
+                    <h3>1. Pastikan Kabel USB Terpasang Langsung ke CPU</h3>
+                    <p>Colokkan kabel perangkat langsung ke port USB belakang CPU, bukan melalui sambungan hub panjang yang rentan kekurangan daya.</p>
+                    <h3>2. Periksa Lampu Indikator Perangkat</h3>
+                    <p>Amati lampu status pada reader atau pad. Jika berkedip terus atau mati total, pindahkan ke port USB lain yang berfungsi.</p>
+                    <h3>3. Restart Aplikasi Layanan atau Service Pendukung</h3>
+                    <p>Tutup aplikasi loket/browser sepenuhnya, cabut perangkat selama 5 detik, pasang kembali hingga terdengar bunyi deteksi Windows, lalu buka ulang aplikasi.</p>
+                    <h3>4. Bersihkan Permukaan Kontak Kartu atau Layar Pad</h3>
+                    <p>Pastikan chip kartu bersih dari kotoran dan masukkan kartu dengan posisi yang benar hingga menyentuh dasar slot.</p>
+                    <h3>5. Kapan Harus Menghubungi IT</h3>
+                    <p>Jika perangkat tetap berstatus tanda seru kuning di Device Manager atau tidak ada respons sama sekali, segera hubungi staf IT untuk penggantian unit atau driver.</p>
+                ',
+            ],
         ];
 
         foreach ($articles as $data) {
