@@ -768,6 +768,321 @@ class ExpertSystemArticlesSeeder extends Seeder
                     <p>Jika perangkat tetap berstatus tanda seru kuning di Device Manager atau tidak ada respons sama sekali, segera hubungi staf IT untuk penggantian unit atau driver.</p>
                 ',
             ],
+            [
+                'title' => 'Printer Laserjet Mengeluarkan Bunyi Berdecit atau Bau Hangus',
+                'category' => 'printer',
+                'author' => $staff1,
+                'excerpt' => 'Tindakan darurat saat printer laser mengeluarkan suara gesekan keras atau bau panas dari unit pemanas (fuser).',
+                'views' => 175,
+                'tags' => 'printer, laserjet, fuser, hardware',
+                'content' => '
+                    <p>Printer laser menggunakan pemanas (fuser) bersuhu tinggi untuk merekatkan bubuk toner ke kertas. Jika terdengar bunyi berdecit keras atau tercium bau hangus, segera hentikan pencetakan.</p>
+                    <h3>1. Matikan Printer dan Cabut Kabel Listrik</h3>
+                    <p>Tekan tombol power ke posisi mati dan cabut kabel listrik dari stopkontak untuk mencegah kerusakan lebih lanjut atau risiko korsleting.</p>
+                    <h3>2. Biarkan Printer Mendingin Minimal 15 Menit</h3>
+                    <p>Jangan langsung menyentuh bagian dalam printer atau area fuser karena suhunya sangat panas dan dapat melukai tangan.</p>
+                    <h3>3. Periksa Apakah Ada Kertas, Klip, atau Staples Tersangkut</h3>
+                    <p>Setelah dingin, buka penutup belakang dan area toner. Periksa apakah ada kertas terlipat, klip kertas, atau isi staples yang ikut masuk ke roller.</p>
+                    <h3>4. Jangan Memaksa Mencetak Ulang</h3>
+                    <p>Jika bunyi kasar tetap muncul saat printer dinyalakan tanpa mencetak, hentikan penggunaan agar film fuser atau gir penggerak tidak patah.</p>
+                    <h3>5. Kapan Harus Menghubungi IT</h3>
+                    <p>Segera laporkan ke tim IT agar unit fuser atau roller diperiksa dan diganti sebelum printer digunakan kembali.</p>
+                ',
+            ],
+            [
+                'title' => 'Hasil Cetak Printer Terpotong atau Ukuran Kertas Tidak Sesuai (A4 / F4 / Legal)',
+                'category' => 'printer',
+                'author' => $staff2,
+                'excerpt' => 'Cara menyamakan pengaturan ukuran kertas di Word/Excel, PDF, dan driver printer agar dokumen tidak terpotong.',
+                'views' => 260,
+                'tags' => 'printer, kertas, page setup',
+                'content' => '
+                    <p>Dokumen yang terpotong di bagian bawah atau samping biasanya terjadi karena ukuran kertas di aplikasi (misal F4/Folio) berbeda dengan pengaturan di driver printer (Letter/A4).</p>
+                    <h3>1. Samakan Ukuran Kertas di Aplikasi (Page Setup)</h3>
+                    <p>Di Microsoft Word atau Excel, buka tab <strong>Layout &gt; Size</strong> lalu pilih ukuran kertas yang sesuai (misal <strong>A4</strong> atau <strong>Legal/Folio</strong>).</p>
+                    <h3>2. Sesuaikan Ukuran Kertas di Jendela Print</h3>
+                    <p>Saat menekan <strong>Ctrl + P</strong>, klik <strong>Printer Properties</strong> atau <strong>Preferences</strong>, lalu pastikan kolom <em>Paper Size</em> memakai ukuran yang sama persis.</p>
+                    <h3>3. Gunakan Opsi Fit to Page untuk File PDF</h3>
+                    <p>Jika mencetak file PDF atau hasil cetak dari browser, aktifkan opsi <strong>Fit</strong> atau <strong>Shrink oversized pages</strong> agar tepi dokumen tidak terpotong.</p>
+                    <h3>4. Rapikan Pembatas Baki Kertas Fisik</h3>
+                    <p>Geser penjepit plastik biru/abu-abu di laci kertas printer agar pas dengan lebar dan panjang kertas yang dimasukkan.</p>
+                    <h3>5. Kapan Harus Menghubungi IT</h3>
+                    <p>Jika ukuran kertas F4 (215 x 330 mm) belum tersedia di daftar driver printer, hubungi staf IT untuk menambahkan ukuran kertas kustom.</p>
+                ',
+            ],
+            [
+                'title' => 'Scanner Printer Multifungsi (All-in-One) Tidak Mau Mengirim Hasil ke Komputer',
+                'category' => 'printer',
+                'author' => $staff1,
+                'excerpt' => 'Panduan mengatasi printer multifungsi yang bisa mencetak tetapi fitur scan tidak terhubung ke komputer.',
+                'views' => 210,
+                'tags' => 'printer, scanner, multifungsi, driver',
+                'content' => '
+                    <p>Printer multifungsi (Print-Scan-Copy) kadang tetap bisa mencetak normal namun gagal saat dipakai memindai dokumen ke komputer.</p>
+                    <h3>1. Pastikan Kabel USB Terhubung atau IP Printer Sama</h3>
+                    <p>Jika memakai koneksi jaringan/WiFi, pastikan komputer dan printer berada di segmen jaringan yang sama dan tidak terputus.</p>
+                    <h3>2. Tutup Aplikasi Scan Lain yang Sedang Terbuka</h3>
+                    <p>Hanya satu aplikasi yang dapat mengakses modul scanner dalam satu waktu. Tutup aplikasi pemindai yang menggantung.</p>
+                    <h3>3. Tes Menggunakan Windows Fax and Scan</h3>
+                    <p>Buka Start Menu, cari <strong>Windows Fax and Scan</strong>, klik <strong>New Scan</strong>, lalu pilih nama printer multifungsi Anda.</p>
+                    <h3>4. Restart Layanan Windows Image Acquisition (WIA)</h3>
+                    <p>Tekan <strong>Windows + R</strong>, ketik <code>services.msc</code>, cari <strong>Windows Image Acquisition (WIA)</strong>, klik kanan lalu pilih <strong>Restart</strong>.</p>
+                    <h3>5. Kapan Harus Menghubungi IT</h3>
+                    <p>Jika hanya fitur print yang muncul tetapi driver scanner (WIA/TWAIN) tidak terdeteksi, hubungi staf IT untuk instalasi paket driver lengkap.</p>
+                ',
+            ],
+            [
+                'title' => 'Kipas CPU atau Laptop Berisik dan Terasa Sangat Panas (Overheating)',
+                'category' => 'komputer-pc',
+                'author' => $staff2,
+                'excerpt' => 'Cara mencegah komputer mati mendadak akibat suhu panas berlebih dan sirkulasi udara yang tersumbat debu.',
+                'views' => 255,
+                'tags' => 'komputer, laptop, overheating, kipas',
+                'content' => '
+                    <p>Kipas yang berputar sangat kencang disertai bodi yang panas menandakan prosesor bekerja berat atau aliran udara pendingin terhambat.</p>
+                    <h3>1. Pastikan Lubang Ventilasi Udara Tidak Tertutup</h3>
+                    <p>Untuk laptop, gunakan di atas permukaan meja yang keras dan rata. Jangan meletakkan laptop di atas kain, bantal, atau tumpukan kertas yang menutup lubang udara.</p>
+                    <h3>2. Periksa Aplikasi yang Membebani CPU</h3>
+                    <p>Tekan <strong>Ctrl + Shift + Esc</strong> untuk membuka Task Manager, lalu urutkan kolom <strong>CPU</strong> dari yang tertinggi untuk melihat program yang macet atau bekerja terus-menerus.</p>
+                    <h3>3. Beri Jarak di Belakang Casing CPU</h3>
+                    <p>Untuk komputer desktop, pastikan bagian belakang dan samping casing tidak menempel rapat ke dinding sehingga udara panas bisa keluar.</p>
+                    <h3>4. Matikan Komputer Sejenak Jika Terlalu Panas</h3>
+                    <p>Jika suhu terasa tidak wajar, simpan pekerjaan, matikan komputer selama 10-15 menit, lalu nyalakan kembali.</p>
+                    <h3>5. Kapan Harus Menghubungi IT</h3>
+                    <p>Jika kipas berbunyi kasar, berhenti berputar, atau komputer sering mati sendiri, segera hubungi tim IT untuk pembersihan debu internal dan penggantian thermal paste.</p>
+                ',
+            ],
+            [
+                'title' => 'Layar Komputer Terbalik atau Miring 90 Derajat (Screen Rotation)',
+                'category' => 'komputer-pc',
+                'author' => $staff1,
+                'excerpt' => 'Tampilan Windows tiba-tiba terbalik atau miring karena salah tekan tombol? Kembalikan dalam hitungan detik.',
+                'views' => 285,
+                'tags' => 'monitor, windows, display',
+                'content' => '
+                    <p>Tampilan layar yang tiba-tiba miring atau terbalik 180 derajat umumnya terjadi akibat tombol pintas keyboard tidak sengaja tertekan.</p>
+                    <h3>1. Gunakan Pengaturan Display Settings Windows</h3>
+                    <p>Klik kanan area kosong di desktop (bila perlu miringkan kepala sebentar), lalu pilih <strong>Display settings</strong>.</p>
+                    <h3>2. Ubah Display Orientation ke Landscape</h3>
+                    <p>Gulir ke bagian <strong>Scale &amp; layout</strong>, cari menu <strong>Display orientation</strong>, ubah dari <em>Portrait</em> atau <em>Landscape (flipped)</em> menjadi <strong>Landscape</strong>, lalu klik <strong>Keep changes</strong>.</p>
+                    <h3>3. Coba Pintasan Keyboard (Khusus Kartu Grafis Intel)</h3>
+                    <p>Pada beberapa komputer, menekan <strong>Ctrl + Alt + Panah Atas</strong> akan langsung mengembalikan orientasi layar ke posisi normal.</p>
+                    <h3>4. Kunci Orientasi Layar Laptop 2-in-1</h3>
+                    <p>Jika memakai laptop lipat/layar sentuh, buka Action Center di pojok kanan bawah dan aktifkan <strong>Rotation lock</strong> agar layar tidak berputar otomatis.</p>
+                    <h3>5. Kapan Harus Menghubungi IT</h3>
+                    <p>Jika menu orientasi terkunci atau gambar tetap miring setelah restart, hubungi staf IT untuk pengecekan driver grafis.</p>
+                ',
+            ],
+            [
+                'title' => 'Touchpad Laptop Tidak Berfungsi atau Kursor Bergerak Sendiri',
+                'category' => 'komputer-pc',
+                'author' => $staff2,
+                'excerpt' => 'Langkah cepat mengaktifkan kembali touchpad laptop yang terkunci atau menstabilkan kursor yang meloncat-loncat.',
+                'views' => 235,
+                'tags' => 'laptop, touchpad, driver',
+                'content' => '
+                    <p>Touchpad yang tiba-tiba mati sering disebabkan oleh tombol kunci touchpad di keyboard yang tidak sengaja tersentuh.</p>
+                    <h3>1. Cek Tombol Pintas Touchpad di Keyboard</h3>
+                    <p>Perhatikan tombol <strong>F1 sampai F12</strong> yang memiliki ikon kotak touchpad dicoret. Tekan tombol tersebut (atau kombinasikan dengan tombol <strong>Fn</strong>) untuk mengaktifkannya kembali.</p>
+                    <h3>2. Periksa Pengaturan Touchpad Windows</h3>
+                    <p>Buka <strong>Settings &gt; Bluetooth &amp; devices &gt; Touchpad</strong>, pastikan sakelar Touchpad dalam posisi <strong>On</strong>.</p>
+                    <h3>3. Bersihkan Permukaan Touchpad</h3>
+                    <p>Kursor yang bergerak sendiri biasanya disebabkan oleh percikan air, tangan lembap, atau debu di permukaan touchpad. Lap dengan tisu kering atau kain lembut.</p>
+                    <h3>4. Gunakan Mouse USB Sementara</h3>
+                    <p>Colokkan mouse USB jika pekerjaan mendesak, lalu cek apakah opsi <em>Leave touchpad on when a mouse is connected</em> sudah aktif di pengaturan Windows.</p>
+                    <h3>5. Kapan Harus Menghubungi IT</h3>
+                    <p>Jika touchpad tetap mati setelah restart dan driver tidak muncul di Device Manager, hubungi tim IT untuk perbaikan atau penggantian driver.</p>
+                ',
+            ],
+            [
+                'title' => 'Sinyal WiFi Lemah atau Sering Putus di Ruangan Ujung Gedung',
+                'category' => 'jaringan',
+                'author' => $staff1,
+                'excerpt' => 'Tips memaksimalkan penerimaan sinyal WiFi dan mengenali titik akses terdekat di area kerja.',
+                'views' => 240,
+                'tags' => 'wifi, sinyal, access point',
+                'content' => '
+                    <p>Sinyal WiFi yang hanya 1 bar membuat koneksi lambat dan sering terputus karena terhalang dinding beton atau jarak dari Access Point.</p>
+                    <h3>1. Pilih Nama WiFi (SSID) Ruangan Terdekat</h3>
+                    <p>Pastikan laptop tidak masih menempel pada pemancar WiFi dari lantai atau gedung lain. Putuskan koneksi lalu sambungkan ulang agar perangkat menangkap pemancar terdekat.</p>
+                    <h3>2. Hindari Penghalang Logam di Sekitar Laptop</h3>
+                    <p>Lemari arsip besi, sekat logam, atau posisi laptop di bawah meja besi dapat melemahkan sinyal WiFi secara drastis.</p>
+                    <h3>3. Matikan dan Nyalakan Ulang WiFi Laptop</h3>
+                    <p>Klik ikon jaringan di pojok kanan bawah, matikan WiFi selama 5 detik lalu nyalakan lagi untuk menyegarkan pemilihan kanal sinyal.</p>
+                    <h3>4. Gunakan Kabel LAN Jika Tersedia Port Jaringan</h3>
+                    <p>Untuk komputer meja atau perangkat kerja tetap di ruangan dengan sinyal lemah, koneksi kabel LAN jauh lebih stabil dibanding WiFi.</p>
+                    <h3>5. Kapan Harus Menghubungi IT</h3>
+                    <p>Jika di ruangan tersebut sinyal selalu di bawah 2 bar bagi semua staf, laporkan ke tim IT agar dilakukan survei penempatan Access Point tambahan.</p>
+                ',
+            ],
+            [
+                'title' => 'Tidak Bisa Login ke Portal WiFi (Captive Portal Tidak Muncul)',
+                'category' => 'jaringan',
+                'author' => $staff2,
+                'excerpt' => 'Cara memunculkan halaman login WiFi tamu atau staf ketika browser gagal mengarahkan otomatis.',
+                'views' => 190,
+                'tags' => 'wifi, captive portal, browser',
+                'content' => '
+                    <p>Beberapa jaringan WiFi meminta login di browser setelah terhubung. Namun halaman login tersebut kadang tidak muncul otomatis karena cache HTTPS.</p>
+                    <h3>1. Buka Situs Non-HTTPS di Browser</h3>
+                    <p>Ketik alamat <code>http://neverssl.com</code> atau <code>http://detectportal.firefox.com</code> di address bar browser agar sistem jaringan bisa mengalihkan Anda ke halaman login.</p>
+                    <h3>2. Putuskan dan Lupakan Jaringan (Forget Network)</h3>
+                    <p>Klik kanan nama WiFi di daftar jaringan Windows, pilih <strong>Forget</strong>, lalu hubungkan kembali dari awal.</p>
+                    <h3>3. Matikan Sementara VPN atau DNS Pribadi</h3>
+                    <p>DNS kustom (DNS over HTTPS) di browser atau aplikasi VPN dapat memblokir munculnya portal login WiFi. Matikan sementara hingga login berhasil.</p>
+                    <h3>4. Coba Gunakan Mode Incognito / Private Window</h3>
+                    <p>Buka jendela penyamaran (<strong>Ctrl + Shift + N</strong>) lalu akses halaman portal atau coba browser lain.</p>
+                    <h3>5. Kapan Harus Menghubungi IT</h3>
+                    <p>Jika halaman login tetap tidak terbuka atau username/password WiFi ditolak, hubungi tim IT untuk pengecekan akun hotspot.</p>
+                ',
+            ],
+            [
+                'title' => 'Akses Internet Lambat Hanya di Satu Komputer (Komputer Lain Normal)',
+                'category' => 'jaringan',
+                'author' => $staff1,
+                'excerpt' => 'Langkah mendiagnosis komputer yang koneksinya terasa sangat lambat sendirian dibanding rekan satu ruangan.',
+                'views' => 275,
+                'tags' => 'jaringan, internet, windows, performa',
+                'content' => '
+                    <p>Jika komputer rekan di sebelah Anda lancar tetapi komputer Anda sangat lambat membuka halaman web, penyebabnya hampir pasti ada di perangkat atau kabel komputer tersebut.</p>
+                    <h3>1. Cek Pemakaian Jaringan di Task Manager</h3>
+                    <p>Tekan <strong>Ctrl + Shift + Esc</strong>, buka tab <strong>Processes</strong>, lalu klik header kolom <strong>Network</strong> untuk melihat aplikasi mana yang sedang menyedot bandwidth (misal Windows Update atau sinkronisasi cloud).</p>
+                    <h3>2. Periksa Kabel LAN atau Ubah Posisi Receiver WiFi</h3>
+                    <p>Pastikan kabel LAN terpasang klik dengan sempurna. Kabel yang setengah longgar dapat menurunkan kecepatan dari 1000 Mbps menjadi 10 Mbps.</p>
+                    <h3>3. Bersihkan Ekstensi Browser yang Mencurigakan</h3>
+                    <p>Buka menu Extensions di Chrome/Edge, lalu hapus ekstensi yang tidak dikenal atau tidak pernah Anda pasang.</p>
+                    <h3>4. Flush DNS Cache Windows</h3>
+                    <p>Buka Command Prompt, ketik <code>ipconfig /flushdns</code> lalu tekan Enter, kemudian restart browser Anda.</p>
+                    <h3>5. Kapan Harus Menghubungi IT</h3>
+                    <p>Jika kecepatan tetap sangat lambat setelah pengecekan di atas, laporkan ke staf IT untuk pemeriksaan kabel LAN atau pemindaian malware.</p>
+                ',
+            ],
+            [
+                'title' => 'Windows Update Macet atau Stuck di Layar Restart Terus-menerus',
+                'category' => 'software-sistem-operasi',
+                'author' => $staff2,
+                'excerpt' => 'Panduan aman menangani proses pembaruan Windows yang berhenti lama di persentase tertentu.',
+                'views' => 220,
+                'tags' => 'windows, update, boot',
+                'content' => '
+                    <p>Layar bertuliskan "Working on updates" atau "Getting Windows ready" memang terkadang memakan waktu lebih lama, namun perlu ditangani dengan hati-hati agar sistem tidak rusak.</p>
+                    <h3>1. Tunggu Minimal 20-30 Menit Jika Indikator Disk Berkedip</h3>
+                    <p>Perhatikan lampu LED indikator harddisk di CPU/laptop. Jika masih berkedip dan titik animasi berputar, artinya proses penulisan sistem masih berjalan — jangan dimatikan paksa dulu.</p>
+                    <h3>2. Lepaskan Perangkat USB yang Tidak Perlu</h3>
+                    <p>Cabut flashdisk, harddisk eksternal, atau printer sementara karena beberapa driver USB dapat menghambat proses restart pembaruan Windows.</p>
+                    <h3>3. Pastikan Charger Laptop Terpasang</h3>
+                    <p>Jangan biarkan baterai laptop habis di tengah proses pembaruan sistem karena berisiko membuat Windows gagal booting.</p>
+                    <h3>4. Lakukan Hard Restart Hanya Jika Benar-Benar Beku &gt; 1 Jam</h3>
+                    <p>Jika animasi berhenti total lebih dari 1 jam, tahan tombol power selama 10 detik hingga mati, tunggu 10 detik, lalu nyalakan lagi agar Windows memulihkan pembaruan secara otomatis.</p>
+                    <h3>5. Kapan Harus Menghubungi IT</h3>
+                    <p>Jika komputer terus berputar kembali ke layar pembaruan (boot loop) atau muncul pesan gagal masuk desktop, segera hubungi staf IT.</p>
+                ',
+            ],
+            [
+                'title' => 'Aplikasi Kantor Muncul Error VCRUNTIME140.dll is Missing',
+                'category' => 'software-sistem-operasi',
+                'author' => $staff1,
+                'excerpt' => 'Penjelasan dan penanganan error file DLL hilang saat membuka aplikasi kerja di Windows.',
+                'views' => 180,
+                'tags' => 'windows, dll, aplikasi',
+                'content' => '
+                    <p>Pesan error <code>VCRUNTIME140.dll was not found</code> atau <code>MSVCP140.dll is missing</code> terjadi karena komponen Microsoft Visual C++ Redistributable belum terpasang atau rusak.</p>
+                    <h3>1. Jangan Mengunduh File DLL Satuan dari Situs Acak</h3>
+                    <p>Mengunduh file <code>.dll</code> dari situs tidak resmi sangat berisiko membawa virus atau versi file yang tidak cocok dengan Windows Anda.</p>
+                    <h3>2. Restart Komputer Terlebih Dahulu</h3>
+                    <p>Jika error muncul tepat setelah instalasi atau pembaruan aplikasi, lakukan restart agar pendaftaran komponen sistem selesai.</p>
+                    <h3>3. Periksa Antivirus (Karantina File)</h3>
+                    <p>Kadang antivirus mengkarantina file program secara keliru. Jangan mematikan antivirus sendiri, catat nama aplikasi dan file yang dilaporkan.</p>
+                    <h3>4. Siapkan Nama Aplikasi yang Bermasalah</h3>
+                    <p>Catat pesan error lengkap (misal 32-bit atau 64-bit) agar tim IT bisa langsung memasang paket resmi <em>Visual C++ Redistributable</em>.</p>
+                    <h3>5. Kapan Harus Menghubungi IT</h3>
+                    <p>Segera ajukan permintaan ke helpdesk IT karena instalasi paket runtime resmi memerlukan hak akses Administrator.</p>
+                ',
+            ],
+            [
+                'title' => 'Browser Google Chrome atau Edge Berat dan Memakan RAM Terlalu Besar',
+                'category' => 'software-sistem-operasi',
+                'author' => $staff2,
+                'excerpt' => 'Cara membuat browser lebih ringan dan menghemat RAM saat membuka banyak tab aplikasi web.',
+                'views' => 265,
+                'tags' => 'browser, chrome, ram, performa',
+                'content' => '
+                    <p>Membuka puluhan tab sekaligus di Google Chrome atau Microsoft Edge dapat menghabiskan memori RAM komputer kantor sehingga aplikasi lain ikut melambat.</p>
+                    <h3>1. Tutup Tab yang Sudah Tidak Dipakai</h3>
+                    <p>Biasakan menutup tab lama dan gunakan fitur <strong>Bookmark (Ctrl + D)</strong> untuk menyimpan halaman yang akan dibuka nanti.</p>
+                    <h3>2. Aktifkan Fitur Memory Saver / Sleeping Tabs</h3>
+                    <p>Di Chrome buka <strong>Settings &gt; Performance</strong> dan aktifkan <strong>Memory Saver</strong>. Di Edge aktifkan <strong>Save resources with sleeping tabs</strong> agar tab yang menganggur tidak memakan RAM.</p>
+                    <h3>3. Nonaktifkan Ekstensi yang Tidak Penting</h3>
+                    <p>Buka menu <strong>Extensions</strong>, matikan atau hapus ekstensi yang jarang dipakai karena setiap ekstensi berjalan di memori secara terus-menerus.</p>
+                    <h3>4. Gunakan Task Manager Bawaan Browser</h3>
+                    <p>Tekan <strong>Shift + Esc</strong> di dalam Chrome/Edge untuk melihat tab atau ekstensi mana yang memakai memori paling besar, lalu klik <strong>End process</strong>.</p>
+                    <h3>5. Kapan Harus Menghubungi IT</h3>
+                    <p>Jika komputer tetap terasa sangat lambat meski hanya membuka 2-3 tab, hubungi staf IT untuk evaluasi kapasitas RAM atau pembersihan sistem.</p>
+                ',
+            ],
+            [
+                'title' => 'Telepon IP / PABX Meja Tidak Ada Nada Sambung atau Tidak Bisa Menelepon',
+                'category' => 'perangkat-lainnya',
+                'author' => $staff1,
+                'excerpt' => 'Pemeriksaan awal kabel gagang, kabel jaringan, dan daya listrik pesawat telepon internal unit kerja.',
+                'views' => 205,
+                'tags' => 'telepon, pabx, voip, kabel',
+                'content' => '
+                    <p>Telepon ekstensi ruangan yang mati atau tidak mengeluarkan nada sambung bisa mengganggu koordinasi antar unit layanan.</p>
+                    <h3>1. Periksa Layar dan Lampu Indikator Pesawat Telepon</h3>
+                    <p>Jika layar telepon IP mati total, pastikan kabel adaptor daya atau kabel jaringan PoE di bagian belakang pesawat terpasang rapat.</p>
+                    <h3>2. Cek Kabel Spiral Gagang Telepon</h3>
+                    <p>Jika nada sambung tidak terdengar di gagang tetapi mode <em>Speakerphone</em> berbunyi, periksa kabel spiral yang menghubungkan gagang ke port <strong>Handset</strong> (bukan port Headset).</p>
+                    <h3>3. Pastikan Gagang Telepon Tidak Mengganjal</h3>
+                    <p>Pastikan posisi gagang diletakkan pas di dudukannya sehingga tombol pengait (hook switch) tidak tersangkut setengah turun.</p>
+                    <h3>4. Restart Telepon IP (Cabut Kabel Daya 10 Detik)</h3>
+                    <p>Untuk telepon IP (VoIP), cabut kabel power atau kabel LAN yang masuk ke port bertanda <strong>LAN/SW</strong> selama 10 detik lalu pasang kembali hingga telepon selesai booting.</p>
+                    <h3>5. Kapan Harus Menghubungi IT</h3>
+                    <p>Jika layar muncul tulisan <em>No Service</em>, <em>Registering</em> terus-menerus, atau kabel jaringan ke dinding rusak, segera laporkan ke tim IT beserta nomor ekstensi ruangan.</p>
+                ',
+            ],
+            [
+                'title' => 'Mesin Antrean atau Layar TV Display Poliklinik Tidak Menampilkan Nomor',
+                'category' => 'perangkat-lainnya',
+                'author' => $staff2,
+                'excerpt' => 'Langkah cepat mengecek sumber HDMI TV, mini PC display, dan koneksi jaringan papan antrean.',
+                'views' => 230,
+                'tags' => 'tv display, antrean, hdmi, perangkat',
+                'content' => '
+                    <p>Layar TV display antrean yang tiba-tiba hitam atau menampilkan pesan "No Signal" umumnya disebabkan sumber input TV berubah atau mini PC di belakang TV dalam keadaan mati.</p>
+                    <h3>1. Cek Lampu Daya TV dan Mini PC Display</h3>
+                    <p>Pastikan TV dalam posisi menyala (bukan standby merah) dan kotak mini PC atau STB di belakang/bawah TV juga menyala lampu indikatornya.</p>
+                    <h3>2. Periksa Sumber Input HDMI pada Remote TV</h3>
+                    <p>Tekan tombol <strong>Source / Input</strong> di remote TV, lalu pastikan terpilih ke port <strong>HDMI 1</strong> atau <strong>HDMI 2</strong> tempat kabel dari mini PC terhubung.</p>
+                    <h3>3. Pastikan Kabel HDMI Terpasang Rapat</h3>
+                    <p>Periksa kedua ujung kabel HDMI (di TV dan di mini PC) tidak kendor akibat getaran atau pembersihan ruangan.</p>
+                    <h3>4. Cek Koneksi Jaringan Mini PC</h3>
+                    <p>Jika layar TV tampil tetapi nomor antrean tidak bergerak atau halaman browser error, pastikan kabel LAN mini PC terhubung dengan baik.</p>
+                    <h3>5. Kapan Harus Menghubungi IT</h3>
+                    <p>Jika mini PC tidak mau menyala atau aplikasi display antrean meminta login ulang, segera hubungi staf IT agar layanan loket tetap lancar.</p>
+                ',
+            ],
+            [
+                'title' => 'Monitor Tambahan (Dual Monitor) Tidak Terdeteksi di Komputer Kerja',
+                'category' => 'perangkat-lainnya',
+                'author' => $staff1,
+                'excerpt' => 'Panduan mengatur dua layar monitor agar tampil rapi dengan mode Extend atau Duplicate di Windows.',
+                'views' => 185,
+                'tags' => 'monitor, dual monitor, display, kabel',
+                'content' => '
+                    <p>Penggunaan dua layar sangat membantu pekerjaan administrasi atau pemantauan sistem, namun monitor kedua kadang gagal terdeteksi oleh Windows.</p>
+                    <h3>1. Cek Daya dan Input Monitor Kedua</h3>
+                    <p>Pastikan kabel power monitor kedua menyala dan tombol input/source di monitor sudah diarahkan ke port kabel yang dipakai (HDMI, DisplayPort, atau VGA).</p>
+                    <h3>2. Tekan Tombol Pintas Windows + P</h3>
+                    <p>Tekan <strong>Windows + P</strong> pada keyboard, lalu pilih <strong>Extend</strong> (layar terpisah luas) atau <strong>Duplicate</strong> (tampilan sama). Jangan pilih <em>PC screen only</em>.</p>
+                    <h3>3. Klik Tombol Detect di Display Settings</h3>
+                    <p>Klik kanan desktop &gt; <strong>Display settings</strong> &gt; gulir ke bawah ke bagian <strong>Multiple displays</strong> lalu klik tombol <strong>Detect</strong>.</p>
+                    <h3>4. Pastikan Kabel Terpasang di Port GPU (Jika Ada VGA Tambahan)</h3>
+                    <p>Pada CPU yang memiliki kartu grafis terpisah, pastikan kedua monitor dicolokkan ke deretan port bagian bawah (GPU), bukan dicampur dengan port motherboard.</p>
+                    <h3>5. Kapan Harus Menghubungi IT</h3>
+                    <p>Jika monitor kedua tetap tidak muncul setelah kabel dicek, kemungkinan diperlukan konverter aktif (misal HDMI ke VGA) atau pengecekan driver oleh tim IT.</p>
+                ',
+            ],
         ];
 
         foreach ($articles as $data) {
