@@ -79,7 +79,7 @@ class AiHelpdeskService
 
             $response = null;
             foreach ($endpoints as $index => $endpoint) {
-                $response = $http->post($endpoint, $payload);
+                $response = $this->postWithTransientRetry($http, $endpoint, $payload);
 
                 if ($response->successful()) {
                     break;
@@ -288,6 +288,26 @@ class AiHelpdeskService
         }
 
         return ["https://generativelanguage.googleapis.com/v1beta/models/{$model}:generateContent"];
+    }
+
+    /**
+     * Retry once on transient 5xx high-demand spikes from Gemini API.
+     *
+     * @param  \Illuminate\Http\Client\PendingRequest  $http
+     * @param  array<string, mixed>  $payload
+     */
+    private function postWithTransientRetry($http, string $endpoint, array $payload): \Illuminate\Http\Client\Response
+    {
+        $response = $http->post($endpoint, $payload);
+
+        if (in_array($response->status(), [500, 502, 503, 504], true)) {
+            if (! app()->runningUnitTests()) {
+                usleep(450000);
+            }
+            $response = $http->post($endpoint, $payload);
+        }
+
+        return $response;
     }
 
     /**

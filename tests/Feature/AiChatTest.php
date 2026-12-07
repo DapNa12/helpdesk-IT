@@ -219,6 +219,35 @@ class AiChatTest extends TestCase
             ->assertJsonPath('articles.0.title', 'Mengatasi Paper Jam');
     }
 
+    public function test_ai_chat_retries_once_on_transient_503_spike(): void
+    {
+        config()->set('services.gemini.api_key', 'test-gemini-key');
+        config()->set('services.gemini.base_url', null);
+
+        Http::fake([
+            'https://generativelanguage.googleapis.com/*' => Http::sequence()
+                ->push(['error' => ['code' => 503, 'status' => 'UNAVAILABLE']], 503)
+                ->push([
+                    'candidates' => [
+                        [
+                            'content' => [
+                                'parts' => [
+                                    ['text' => '1. Cek volume dan output speaker laptop.'],
+                                ],
+                            ],
+                        ],
+                    ],
+                ], 200),
+        ]);
+
+        $this->postJson(route('ai.chat'), [
+            'message' => 'Audio Zoom tidak keluar',
+        ])
+            ->assertOk()
+            ->assertJsonPath('source', 'gemini')
+            ->assertJsonPath('reply', '1. Cek volume dan output speaker laptop.');
+    }
+
     public function test_ai_chat_is_rate_limited(): void
     {
         config()->set('services.gemini.api_key', '');
