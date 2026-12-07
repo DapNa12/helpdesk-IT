@@ -71,6 +71,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initCategoryIconPicker();
     initInstantPrefetch();
     initLiveSearch();
+    initAiChat();
 
     document.querySelectorAll('[data-print-article]').forEach((btn) => {
         btn.addEventListener('click', () => window.print());
@@ -398,4 +399,354 @@ function initLiveSearch() {
             }
         });
     });
+}
+
+function initAiChat() {
+    const widget = document.getElementById('aiChatWidget');
+    if (!widget) return;
+
+    const endpoint = widget.dataset.endpoint;
+    const toggleBtn = document.getElementById('aiChatToggle');
+    const panel = document.getElementById('aiChatPanel');
+    const closeBtn = document.getElementById('aiChatClose');
+    const resetBtn = document.getElementById('aiChatReset');
+    const messagesEl = document.getElementById('aiChatMessages');
+    const welcomeEl = document.getElementById('aiChatWelcome');
+    const form = document.getElementById('aiChatForm');
+    const input = document.getElementById('aiChatInput');
+    const sendBtn = document.getElementById('aiChatSend');
+
+    if (!endpoint || !toggleBtn || !panel || !messagesEl || !form || !input || !sendBtn) return;
+
+    const STORAGE_KEY = 'kb-ai-chat-v1';
+    const STORAGE_OPEN_KEY = 'kb-ai-chat-open';
+    let messages = [];
+    let isSending = false;
+
+    const escapeHtml = (str) => String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+
+    const formatInline = (escapedLine) => escapedLine
+        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+        .replace(/`([^`]+)`/g, '<code>$1</code>');
+
+    const formatAiText = (rawText) => {
+        const lines = String(rawText || '').replace(/\r\n/g, '\n').split('\n');
+        const blocks = [];
+        let listType = null;
+        let listItems = [];
+
+        const flushList = () => {
+            if (!listType || listItems.length === 0) return;
+            blocks.push(`<${listType}>${listItems.map((li) => `<li>${li}</li>`).join('')}</${listType}>`);
+            listType = null;
+            listItems = [];
+        };
+
+        lines.forEach((rawLine) => {
+            const line = rawLine.trim();
+            if (!line) {
+                flushList();
+                return;
+            }
+
+            const orderedMatch = line.match(/^\d+[.)]\s+(.+)$/);
+            if (orderedMatch) {
+                if (listType !== 'ol') {
+                    flushList();
+                    listType = 'ol';
+                }
+                listItems.push(formatInline(escapeHtml(orderedMatch[1])));
+                return;
+            }
+
+            const bulletMatch = line.match(/^[-*•]\s+(.+)$/);
+            if (bulletMatch) {
+                if (listType !== 'ul') {
+                    flushList();
+                    listType = 'ul';
+                }
+                listItems.push(formatInline(escapeHtml(bulletMatch[1])));
+                return;
+            }
+
+            flushList();
+            blocks.push(`<p class="mb-2">${formatInline(escapeHtml(line))}</p>`);
+        });
+
+        flushList();
+        return blocks.join('') || `<p class="mb-0">${escapeHtml(rawText)}</p>`;
+    };
+
+    const isSafeUrl = (url) => {
+        try {
+            const parsed = new URL(url, window.location.origin);
+            return parsed.origin === window.location.origin && (parsed.protocol === 'http:' || parsed.protocol === 'https:');
+        } catch {
+            return false;
+        }
+    };
+
+    const scrollToBottom = () => {
+        messagesEl.scrollTop = messagesEl.scrollHeight;
+    };
+
+    const saveState = () => {
+        try {
+            sessionStorage.setItem(STORAGE_KEY, JSON.stringify(messages.slice(-20)));
+        } catch {
+            // Ignore storage quota issues
+        }
+    };
+
+    const renderMessageNode = (entry) => {
+        const wrapper = document.createElement('div');
+        wrapper.className = `ai-chat-msg ${entry.role === 'user' ? 'ai-chat-msg-user' : 'ai-chat-msg-model'}`;
+
+        const bubble = document.createElement('div');
+        bubble.className = 'ai-chat-bubble';
+
+        if (entry.role === 'user') {
+            bubble.textContent = entry.text;
+        } else {
+            bubble.innerHTML = formatAiText(entry.text);
+
+            if (Array.isArray(entry.articles) && entry.articles.length > 0) {
+                const safeArticles = entry.articles.filter((art) => art && art.title && isSafeUrl(art.url));
+                if (safeArticles.length > 0) {
+                    const refs = document.createElement('div');
+                    refs.className = 'ai-chat-refs';
+
+                    const label = document.createElement('div');
+                    label.className = 'ai-chat-refs-label';
+                    label.textContent = 'Panduan Terkait';
+                    refs.appendChild(label);
+
+                    safeArticles.forEach((art) => {
+                        const card = document.createElement('a');
+                        card.className = 'ai-chat-ref-card';
+                        card.href = art.url;
+
+                        const info = document.createElement('div');
+                        const title = document.createElement('div');
+                        title.className = 'ai-chat-ref-title';
+                        title.textContent = art.title;
+                        info.appendChild(title);
+
+                        if (art.category) {
+                            const cat = document.createElement('div');
+                            cat.className = 'ai-chat-ref-cat';
+                            cat.textContent = art.category;
+                            info.appendChild(cat);
+                        }
+
+                        const arrow = document.createElement('span');
+                        arrow.setAttribute('aria-hidden', 'true');
+                        arrow.innerHTML = '&rarr;';
+
+                        card.appendChild(info);
+                        card.appendChild(arrow);
+                        refs.appendChild(card);
+                    });
+
+                    bubble.appendChild(refs);
+                }
+            }
+        }
+
+        wrapper.appendChild(bubble);
+        return wrapper;
+    };
+
+    const renderAll = () => {
+        messagesEl.querySelectorAll('[data-chat-entry]').forEach((el) => el.remove());
+        messages.forEach((entry) => {
+            const node = renderMessageNode(entry);
+            node.dataset.chatEntry = '1';
+            messagesEl.appendChild(node);
+        });
+        scrollToBottom();
+    };
+
+    const restoreState = () => {
+        try {
+            const saved = sessionStorage.getItem(STORAGE_KEY);
+            if (saved) {
+                const parsed = JSON.parse(saved);
+                if (Array.isArray(parsed)) {
+                    messages = parsed.filter((item) => item && (item.role === 'user' || item.role === 'model') && typeof item.text === 'string');
+                    renderAll();
+                }
+            }
+            if (sessionStorage.getItem(STORAGE_OPEN_KEY) === '1') {
+                setOpen(true, false);
+            }
+        } catch {
+            messages = [];
+        }
+    };
+
+    const setOpen = (open, focusInput = true) => {
+        panel.hidden = !open;
+        toggleBtn.setAttribute('aria-expanded', String(open));
+        try {
+            sessionStorage.setItem(STORAGE_OPEN_KEY, open ? '1' : '0');
+        } catch {
+            // Ignore storage errors
+        }
+        if (open) {
+            scrollToBottom();
+            if (focusInput) input.focus();
+        }
+    };
+
+    const autoResizeInput = () => {
+        input.style.height = 'auto';
+        input.style.height = `${Math.min(input.scrollHeight, 96)}px`;
+    };
+
+    const appendTypingIndicator = () => {
+        const node = document.createElement('div');
+        node.className = 'ai-chat-msg ai-chat-msg-model';
+        node.id = 'aiChatTyping';
+        node.innerHTML = `
+            <div class="ai-chat-bubble">
+                <div class="ai-chat-typing" aria-label="Asisten sedang mengetik">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+        `;
+        messagesEl.appendChild(node);
+        scrollToBottom();
+        return node;
+    };
+
+    const sendMessage = async (text) => {
+        const clean = text.trim();
+        if (clean.length < 2 || isSending) return;
+
+        isSending = true;
+        sendBtn.disabled = true;
+        input.value = '';
+        autoResizeInput();
+
+        const historyPayload = messages.slice(-6).map((m) => ({
+            role: m.role,
+            text: m.text.slice(0, 1000),
+        }));
+
+        messages.push({ role: 'user', text: clean, articles: [] });
+        saveState();
+        renderAll();
+
+        const typingNode = appendTypingIndicator();
+
+        try {
+            const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
+            const res = await fetch(endpoint, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': csrfToken,
+                },
+                body: JSON.stringify({
+                    message: clean,
+                    history: historyPayload,
+                }),
+            });
+
+            typingNode.remove();
+
+            if (res.status === 429) {
+                messages.push({
+                    role: 'model',
+                    text: 'Terlalu banyak permintaan dalam waktu singkat. Mohon tunggu sebentar lalu coba lagi ya.',
+                    articles: [],
+                });
+            } else if (!res.ok) {
+                const errData = await res.json().catch(() => ({}));
+                messages.push({
+                    role: 'model',
+                    text: errData.message || 'Maaf, terjadi kendala saat memproses pertanyaan Anda. Silakan coba lagi.',
+                    articles: [],
+                });
+            } else {
+                const data = await res.json();
+                messages.push({
+                    role: 'model',
+                    text: data.reply || 'Maaf, saya belum dapat memberikan jawaban saat ini.',
+                    articles: Array.isArray(data.articles) ? data.articles : [],
+                });
+            }
+        } catch {
+            typingNode.remove();
+            messages.push({
+                role: 'model',
+                text: 'Koneksi terputus. Pastikan perangkat Anda terhubung ke jaringan lalu coba kirim ulang.',
+                articles: [],
+            });
+        } finally {
+            saveState();
+            renderAll();
+            isSending = false;
+            sendBtn.disabled = false;
+            input.focus();
+        }
+    };
+
+    toggleBtn.addEventListener('click', () => {
+        setOpen(panel.hidden);
+    });
+
+    closeBtn?.addEventListener('click', () => {
+        setOpen(false);
+        toggleBtn.focus();
+    });
+
+    resetBtn?.addEventListener('click', () => {
+        messages = [];
+        try {
+            sessionStorage.removeItem(STORAGE_KEY);
+        } catch {
+            // Ignore storage errors
+        }
+        renderAll();
+        if (welcomeEl) welcomeEl.hidden = false;
+        input.focus();
+    });
+
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        sendMessage(input.value);
+    });
+
+    input.addEventListener('input', autoResizeInput);
+
+    input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            sendMessage(input.value);
+        }
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !panel.hidden) {
+            setOpen(false);
+            toggleBtn.focus();
+        }
+    });
+
+    messagesEl.querySelectorAll('[data-ai-prompt]').forEach((chip) => {
+        chip.addEventListener('click', () => {
+            const promptText = chip.getAttribute('data-ai-prompt') || '';
+            sendMessage(promptText);
+        });
+    });
+
+    restoreState();
 }

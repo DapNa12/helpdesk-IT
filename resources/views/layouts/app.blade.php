@@ -129,6 +129,7 @@
 </footer>
 
 <x-search-modal />
+<x-ai-chat-widget />
 
 @yield('scripts')
 </body>

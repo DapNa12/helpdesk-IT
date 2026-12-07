@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AdminArticleController;
+use App\Http\Controllers\AiChatController;
 use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoryController;
@@ -15,6 +16,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/api/search', [ArticleController::class, 'quickSearch'])->name('articles.quick-search');
+Route::post('/api/ai-chat', AiChatController::class)->middleware('throttle:ai-chat')->name('ai.chat');
 Route::get('/artikel', [ArticleController::class, 'index'])->name('articles.index');
 Route::get('/artikel/{article:slug}', [ArticleController::class, 'show'])->name('articles.show');
 Route::post('/artikel/{article}/rating', [RatingController::class, 'store'])->name('articles.rating');

@@ -29,5 +29,9 @@ class AppServiceProvider extends ServiceProvider
 
             return Limit::perMinute(6)->by($identity.'|'.$request->ip());
         });
+
+        RateLimiter::for('ai-chat', function (Request $request) {
+            return Limit::perMinute(15)->by((string) $request->ip());
+        });
     }
 }
