@@ -417,6 +417,13 @@ function initAiChat() {
     const sendBtn = document.getElementById('aiChatSend');
     const attachBtn = document.getElementById('aiChatAttachBtn');
     const fileInput = document.getElementById('aiChatFileInput');
+    const cameraBtn = document.getElementById('aiChatCameraBtn');
+    const cameraFileInput = document.getElementById('aiChatCameraFileInput');
+    const cameraModal = document.getElementById('aiChatCameraModal');
+    const cameraVideo = document.getElementById('aiChatCameraVideo');
+    const cameraSnapBtn = document.getElementById('aiChatCameraSnap');
+    const cameraCancelBtn = document.getElementById('aiChatCameraCancel');
+    const cameraFlipBtn = document.getElementById('aiChatCameraFlip');
     const previewWrap = document.getElementById('aiChatImagePreview');
     const previewImg = document.getElementById('aiChatPreviewImg');
     const previewName = document.getElementById('aiChatPreviewName');
@@ -430,6 +437,8 @@ function initAiChat() {
     let messages = [];
     let isSending = false;
     let pendingImage = null;
+    let cameraStream = null;
+    let currentFacing = 'environment';
 
     const escapeHtml = (str) => String(str)
         .replace(/&/g, '&amp;')
@@ -610,7 +619,112 @@ function initAiChat() {
         }
     };
 
+    const stopCamera = () => {
+        if (cameraStream) {
+            cameraStream.getTracks().forEach((track) => track.stop());
+            cameraStream = null;
+        }
+        if (cameraVideo) {
+            cameraVideo.srcObject = null;
+        }
+        if (cameraModal) {
+            cameraModal.hidden = true;
+        }
+        panel.classList.remove('is-camera-active');
+    };
+
+    const startCamera = async (facing = currentFacing) => {
+        if (isSending) return;
+        currentFacing = facing;
+
+        const isMobile = window.matchMedia?.('(pointer: coarse)').matches
+            || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+        if (!navigator.mediaDevices?.getUserMedia || !cameraModal || !cameraVideo) {
+            if (isMobile && cameraFileInput) {
+                cameraFileInput.click();
+                return;
+            }
+            messages.push({
+                role: 'model',
+                text: 'Browser ini tidak mendukung akses kamera langsung. Pastikan mengakses via HTTPS atau gunakan tombol pilih foto galeri.',
+                articles: [],
+            });
+            renderAll();
+            return;
+        }
+
+        stopCamera();
+
+        try {
+            cameraStream = await navigator.mediaDevices.getUserMedia({
+                video: {
+                    facingMode: { ideal: currentFacing },
+                    width: { ideal: 1280 },
+                    height: { ideal: 960 },
+                },
+                audio: false,
+            });
+            cameraVideo.srcObject = cameraStream;
+            cameraModal.hidden = false;
+            panel.classList.add('is-camera-active');
+            await cameraVideo.play().catch(() => {});
+        } catch {
+            stopCamera();
+            if (isMobile && cameraFileInput) {
+                cameraFileInput.click();
+                return;
+            }
+            messages.push({
+                role: 'model',
+                text: 'Akses kamera tidak diizinkan atau perangkat kamera tidak ditemukan. Izinkan akses kamera di browser Anda, atau gunakan tombol pilih foto.',
+                articles: [],
+            });
+            renderAll();
+        }
+    };
+
+    const snapCameraPhoto = () => {
+        if (!cameraVideo || !cameraVideo.videoWidth || !cameraVideo.videoHeight) return;
+
+        const renderVideoScaled = (maxDim, quality) => {
+            let width = cameraVideo.videoWidth;
+            let height = cameraVideo.videoHeight;
+            if (width > maxDim || height > maxDim) {
+                const ratio = Math.min(maxDim / width, maxDim / height);
+                width = Math.max(1, Math.round(width * ratio));
+                height = Math.max(1, Math.round(height * ratio));
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, width, height);
+            ctx.drawImage(cameraVideo, 0, 0, width, height);
+            return canvas.toDataURL('image/jpeg', quality);
+        };
+
+        const fullDataUrl = renderVideoScaled(1280, 0.82);
+        const thumbDataUrl = renderVideoScaled(260, 0.68);
+        pendingImage = {
+            mime_type: 'image/jpeg',
+            data: fullDataUrl.split(',')[1] || '',
+            thumb: thumbDataUrl,
+            name: 'Hasil jepretan kamera',
+        };
+
+        stopCamera();
+        if (previewImg) previewImg.src = pendingImage.thumb;
+        if (previewName) previewName.textContent = pendingImage.name;
+        if (previewWrap) previewWrap.hidden = false;
+        input.focus();
+    };
+
     const setOpen = (open, focusInput = true) => {
+        if (!open) {
+            stopCamera();
+        }
         panel.hidden = !open;
         toggleBtn.hidden = open;
         widget.classList.toggle('is-open', open);
@@ -650,6 +764,7 @@ function initAiChat() {
     const clearPendingImage = () => {
         pendingImage = null;
         if (fileInput) fileInput.value = '';
+        if (cameraFileInput) cameraFileInput.value = '';
         if (previewWrap) previewWrap.hidden = true;
         if (previewImg) previewImg.removeAttribute('src');
     };
@@ -733,6 +848,7 @@ function initAiChat() {
         isSending = true;
         sendBtn.disabled = true;
         if (attachBtn) attachBtn.disabled = true;
+        if (cameraBtn) cameraBtn.disabled = true;
         input.value = '';
         autoResizeInput();
         clearPendingImage();
@@ -812,6 +928,7 @@ function initAiChat() {
             isSending = false;
             sendBtn.disabled = false;
             if (attachBtn) attachBtn.disabled = false;
+            if (cameraBtn) cameraBtn.disabled = false;
             input.focus();
         }
     };
@@ -826,6 +943,7 @@ function initAiChat() {
     });
 
     resetBtn?.addEventListener('click', () => {
+        stopCamera();
         messages = [];
         clearPendingImage();
         try {
@@ -836,6 +954,31 @@ function initAiChat() {
         renderAll();
         if (welcomeEl) welcomeEl.hidden = false;
         input.focus();
+    });
+
+    cameraBtn?.addEventListener('click', () => {
+        startCamera(currentFacing);
+    });
+
+    cameraSnapBtn?.addEventListener('click', () => {
+        snapCameraPhoto();
+    });
+
+    cameraCancelBtn?.addEventListener('click', () => {
+        stopCamera();
+        input.focus();
+    });
+
+    cameraFlipBtn?.addEventListener('click', () => {
+        const nextFacing = currentFacing === 'environment' ? 'user' : 'environment';
+        startCamera(nextFacing);
+    });
+
+    cameraFileInput?.addEventListener('change', () => {
+        const file = cameraFileInput.files?.[0];
+        if (file) {
+            handleSelectedFile(file);
+        }
     });
 
     attachBtn?.addEventListener('click', () => {
@@ -885,6 +1028,11 @@ function initAiChat() {
 
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && !panel.hidden) {
+            if (cameraModal && !cameraModal.hidden) {
+                stopCamera();
+                cameraBtn?.focus();
+                return;
+            }
             setOpen(false);
             toggleBtn.focus();
         }

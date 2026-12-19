@@ -45,6 +45,9 @@ class AiChatTest extends TestCase
             ->assertOk()
             ->assertSee('id="aiChatWidget"', false)
             ->assertSee('data-endpoint="/api/ai-chat"', false)
+            ->assertSee('id="aiChatCameraBtn"', false)
+            ->assertSee('id="aiChatCameraModal"', false)
+            ->assertSee('capture="environment"', false)
             ->assertSee('id="aiChatAttachBtn"', false)
             ->assertSee('id="aiChatFileInput"', false)
             ->assertSee('Tanya Asisten IT');
