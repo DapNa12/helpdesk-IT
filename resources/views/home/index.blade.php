@@ -38,8 +38,8 @@
 
                         <div class="mt-2.5">
                             <button type="button" class="hero-ai-link" data-open-ai-chat>
-                                <x-icon name="sparkles" />
-                                <span>Tanya kendala langsung dengan Asisten AI {{ config('helpdesk.brand_name') }}</span>
+                                <x-icon name="camera" />
+                                <span>Diagnosis lewat foto atau tanya Asisten AI {{ config('helpdesk.brand_name') }}</span>
                             </button>
                         </div>
 

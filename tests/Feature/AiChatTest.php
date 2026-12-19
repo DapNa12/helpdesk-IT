@@ -45,6 +45,8 @@ class AiChatTest extends TestCase
             ->assertOk()
             ->assertSee('id="aiChatWidget"', false)
             ->assertSee('data-endpoint="/api/ai-chat"', false)
+            ->assertSee('id="aiChatAttachBtn"', false)
+            ->assertSee('id="aiChatFileInput"', false)
             ->assertSee('Tanya Asisten IT');
     }
 
@@ -261,5 +263,71 @@ class AiChatTest extends TestCase
         $this->postJson(route('ai.chat'), [
             'message' => 'Printer bermasalah',
         ])->assertStatus(429);
+    }
+
+    public function test_ai_chat_accepts_photo_only_and_sends_inline_data_to_gemini(): void
+    {
+        $article = Article::create([
+            'category_id' => $this->printerCategory->id,
+            'user_id' => $this->staff->id,
+            'title' => 'Printer Kasir Thermal Macet',
+            'slug' => 'printer-kasir-thermal-macet',
+            'excerpt' => 'Panduan kertas thermal kasir macet.',
+            'content' => '<p>Periksa posisi kertas thermal.</p>',
+            'status' => Article::STATUS_PUBLISHED,
+        ]);
+
+        config()->set('services.gemini.api_key', 'test-gemini-key');
+        config()->set('services.gemini.base_url', null);
+
+        $tinyPngBase64 = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=';
+
+        Http::fake([
+            'https://generativelanguage.googleapis.com/*' => Http::response([
+                'candidates' => [
+                    [
+                        'content' => [
+                            'parts' => [
+                                ['text' => 'Dari foto terlihat kertas printer kasir thermal macet. Silakan cek posisi roll kertas.'],
+                            ],
+                        ],
+                    ],
+                ],
+            ], 200),
+        ]);
+
+        $response = $this->postJson(route('ai.chat'), [
+            'message' => '',
+            'image' => [
+                'mime_type' => 'image/png',
+                'data' => $tinyPngBase64,
+            ],
+        ]);
+
+        $response->assertOk()
+            ->assertJsonPath('source', 'gemini')
+            ->assertJsonPath('articles.0.title', $article->title);
+
+        Http::assertSent(function (ClientRequest $request) use ($tinyPngBase64) {
+            $body = $request->data();
+            $lastContent = end($body['contents']);
+            $firstPart = $lastContent['parts'][0] ?? [];
+
+            return ($firstPart['inlineData']['mimeType'] ?? '') === 'image/png'
+                && ($firstPart['inlineData']['data'] ?? '') === $tinyPngBase64;
+        });
+    }
+
+    public function test_ai_chat_rejects_corrupt_image_payload(): void
+    {
+        $this->postJson(route('ai.chat'), [
+            'message' => 'Tolong cek foto ini',
+            'image' => [
+                'mime_type' => 'image/jpeg',
+                'data' => base64_encode('bukan-file-gambar-asli'),
+            ],
+        ])
+            ->assertStatus(422)
+            ->assertJsonValidationErrors('image');
     }
 }

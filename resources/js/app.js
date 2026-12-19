@@ -415,13 +415,21 @@ function initAiChat() {
     const form = document.getElementById('aiChatForm');
     const input = document.getElementById('aiChatInput');
     const sendBtn = document.getElementById('aiChatSend');
+    const attachBtn = document.getElementById('aiChatAttachBtn');
+    const fileInput = document.getElementById('aiChatFileInput');
+    const previewWrap = document.getElementById('aiChatImagePreview');
+    const previewImg = document.getElementById('aiChatPreviewImg');
+    const previewName = document.getElementById('aiChatPreviewName');
+    const removeImgBtn = document.getElementById('aiChatRemoveImage');
 
     if (!endpoint || !toggleBtn || !panel || !messagesEl || !form || !input || !sendBtn) return;
 
     const STORAGE_KEY = 'kb-ai-chat-v1';
     const STORAGE_OPEN_KEY = 'kb-ai-chat-open';
+    const ALLOWED_MIMES = ['image/jpeg', 'image/png', 'image/webp'];
     let messages = [];
     let isSending = false;
+    let pendingImage = null;
 
     const escapeHtml = (str) => String(str)
         .replace(/&/g, '&amp;')
@@ -511,7 +519,19 @@ function initAiChat() {
         bubble.className = 'ai-chat-bubble';
 
         if (entry.role === 'user') {
-            bubble.textContent = entry.text;
+            if (typeof entry.thumb === 'string' && entry.thumb.startsWith('data:image/')) {
+                const img = document.createElement('img');
+                img.className = 'ai-chat-user-photo';
+                img.src = entry.thumb;
+                img.alt = 'Foto kendala yang dikirim';
+                bubble.appendChild(img);
+            }
+            if (entry.text) {
+                const caption = document.createElement('div');
+                caption.className = 'ai-chat-user-caption';
+                caption.textContent = entry.text;
+                bubble.appendChild(caption);
+            }
         } else {
             bubble.innerHTML = formatAiText(entry.text);
 
@@ -627,21 +647,107 @@ function initAiChat() {
         return node;
     };
 
+    const clearPendingImage = () => {
+        pendingImage = null;
+        if (fileInput) fileInput.value = '';
+        if (previewWrap) previewWrap.hidden = true;
+        if (previewImg) previewImg.removeAttribute('src');
+    };
+
+    const compressImageFile = (file) => new Promise((resolve, reject) => {
+        if (!file || !ALLOWED_MIMES.includes(file.type)) {
+            reject(new Error('Format foto harus JPG, PNG, atau WEBP.'));
+            return;
+        }
+        if (file.size > 10 * 1024 * 1024) {
+            reject(new Error('Ukuran foto terlalu besar (maksimal 10 MB).'));
+            return;
+        }
+
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Gagal membaca file foto.'));
+        reader.onload = () => {
+            const img = new Image();
+            img.onerror = () => reject(new Error('File gambar tidak valid atau rusak.'));
+            img.onload = () => {
+                const renderScaled = (maxDim, quality) => {
+                    let { width, height } = img;
+                    if (width > maxDim || height > maxDim) {
+                        const ratio = Math.min(maxDim / width, maxDim / height);
+                        width = Math.max(1, Math.round(width * ratio));
+                        height = Math.max(1, Math.round(height * ratio));
+                    }
+                    const canvas = document.createElement('canvas');
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fillRect(0, 0, width, height);
+                    ctx.drawImage(img, 0, 0, width, height);
+                    return canvas.toDataURL('image/jpeg', quality);
+                };
+
+                try {
+                    const fullDataUrl = renderScaled(1280, 0.82);
+                    const thumbDataUrl = renderScaled(260, 0.68);
+                    const base64Data = fullDataUrl.split(',')[1] || '';
+                    resolve({
+                        mime_type: 'image/jpeg',
+                        data: base64Data,
+                        thumb: thumbDataUrl,
+                        name: file.name || 'Foto kendala',
+                    });
+                } catch {
+                    reject(new Error('Gagal memproses foto kendala.'));
+                }
+            };
+            img.src = String(reader.result || '');
+        };
+        reader.readAsDataURL(file);
+    });
+
+    const handleSelectedFile = async (file) => {
+        if (!file || isSending) return;
+        try {
+            const processed = await compressImageFile(file);
+            pendingImage = processed;
+            if (previewImg) previewImg.src = processed.thumb;
+            if (previewName) previewName.textContent = processed.name;
+            if (previewWrap) previewWrap.hidden = false;
+            input.focus();
+        } catch (err) {
+            messages.push({
+                role: 'model',
+                text: err?.message || 'Format foto tidak didukung. Gunakan foto JPG, PNG, atau WEBP.',
+                articles: [],
+            });
+            renderAll();
+        }
+    };
+
     const sendMessage = async (text) => {
         const clean = text.trim();
-        if (clean.length < 2 || isSending) return;
+        const attached = pendingImage;
+        if ((!attached && clean.length < 2) || isSending) return;
 
         isSending = true;
         sendBtn.disabled = true;
+        if (attachBtn) attachBtn.disabled = true;
         input.value = '';
         autoResizeInput();
+        clearPendingImage();
 
         const historyPayload = messages.slice(-6).map((m) => ({
             role: m.role,
-            text: m.text.slice(0, 1000),
+            text: (m.text || '[Mengirim foto kendala IT]').slice(0, 1000),
         }));
 
-        messages.push({ role: 'user', text: clean, articles: [] });
+        messages.push({
+            role: 'user',
+            text: clean,
+            thumb: attached ? attached.thumb : undefined,
+            articles: [],
+        });
         saveState();
         renderAll();
 
@@ -649,6 +755,17 @@ function initAiChat() {
 
         try {
             const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
+            const payload = {
+                message: clean,
+                history: historyPayload,
+            };
+            if (attached) {
+                payload.image = {
+                    mime_type: attached.mime_type,
+                    data: attached.data,
+                };
+            }
+
             const res = await fetch(endpoint, {
                 method: 'POST',
                 headers: {
@@ -656,10 +773,7 @@ function initAiChat() {
                     'Accept': 'application/json',
                     'X-CSRF-TOKEN': csrfToken,
                 },
-                body: JSON.stringify({
-                    message: clean,
-                    history: historyPayload,
-                }),
+                body: JSON.stringify(payload),
             });
 
             typingNode.remove();
@@ -697,6 +811,7 @@ function initAiChat() {
             renderAll();
             isSending = false;
             sendBtn.disabled = false;
+            if (attachBtn) attachBtn.disabled = false;
             input.focus();
         }
     };
@@ -712,6 +827,7 @@ function initAiChat() {
 
     resetBtn?.addEventListener('click', () => {
         messages = [];
+        clearPendingImage();
         try {
             sessionStorage.removeItem(STORAGE_KEY);
         } catch {
@@ -720,6 +836,37 @@ function initAiChat() {
         renderAll();
         if (welcomeEl) welcomeEl.hidden = false;
         input.focus();
+    });
+
+    attachBtn?.addEventListener('click', () => {
+        fileInput?.click();
+    });
+
+    fileInput?.addEventListener('change', () => {
+        const file = fileInput.files?.[0];
+        if (file) {
+            handleSelectedFile(file);
+        }
+    });
+
+    removeImgBtn?.addEventListener('click', () => {
+        clearPendingImage();
+        input.focus();
+    });
+
+    panel.addEventListener('paste', (e) => {
+        const items = e.clipboardData?.items;
+        if (!items) return;
+        for (const item of items) {
+            if (item.kind === 'file' && item.type.startsWith('image/')) {
+                const file = item.getAsFile();
+                if (file) {
+                    e.preventDefault();
+                    handleSelectedFile(file);
+                    break;
+                }
+            }
+        }
     });
 
     form.addEventListener('submit', (e) => {

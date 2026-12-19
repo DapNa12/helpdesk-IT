@@ -47,7 +47,7 @@
             <div class="ai-chat-welcome" id="aiChatWelcome">
                 <div class="ai-chat-msg ai-chat-msg-model">
                     <div class="ai-chat-bubble">
-                        <p class="mb-2">Halo! Saya <strong>Asisten AI Perbaikan IT {{ config('helpdesk.organization_short') }}</strong>. Khusus membantu menjawab pertanyaan seputar kendala &amp; perbaikan perangkat atau sistem IT.</p>
+                        <p class="mb-2">Halo! Saya <strong>Asisten AI Perbaikan IT {{ config('helpdesk.organization_short') }}</strong>. Ketik gejala kendala atau <strong>kirim foto layar error/perangkat</strong> untuk saya bantu langkah perbaikannya.</p>
                         <div class="ai-chat-prompts">
                             <button type="button" class="ai-chat-chip" data-ai-prompt="Printer kasir thermal kertas macet">Printer kasir macet</button>
                             <button type="button" class="ai-chat-chip" data-ai-prompt="WiFi komputer tidak bisa terhubung">WiFi tidak konek</button>
@@ -60,13 +60,40 @@
         </div>
 
         <form class="ai-chat-footer" id="aiChatForm" novalidate>
+            <div class="ai-chat-preview" id="aiChatImagePreview" hidden>
+                <img src="" alt="Preview foto kendala" class="ai-chat-preview-thumb" id="aiChatPreviewImg">
+                <div class="ai-chat-preview-meta">
+                    <div class="ai-chat-preview-title" id="aiChatPreviewName">Foto kendala siap dikirim</div>
+                    <div class="ai-chat-preview-sub">Tambahkan keterangan atau langsung kirim</div>
+                </div>
+                <button type="button"
+                        class="ai-chat-preview-remove"
+                        id="aiChatRemoveImage"
+                        title="Hapus foto"
+                        aria-label="Hapus lampiran foto">
+                    <x-icon name="x" />
+                </button>
+            </div>
+
             <div class="ai-chat-input-wrap">
+                <input type="file"
+                       id="aiChatFileInput"
+                       accept="image/jpeg,image/png,image/webp"
+                       class="visually-hidden"
+                       tabindex="-1">
+                <button type="button"
+                        class="ai-chat-attach"
+                        id="aiChatAttachBtn"
+                        title="Lampirkan foto kendala (atau Ctrl+V screenshot)"
+                        aria-label="Lampirkan foto kendala">
+                    <x-icon name="camera" />
+                </button>
                 <label for="aiChatInput" class="visually-hidden">Ketik kendala IT Anda</label>
                 <textarea id="aiChatInput"
                           class="ai-chat-input"
                           rows="1"
                           maxlength="500"
-                          placeholder="Ketik kendala IT Anda di sini..."></textarea>
+                          placeholder="Ketik kendala atau paste foto..."></textarea>
                 <button type="submit"
                         class="ai-chat-send"
                         id="aiChatSend"
@@ -75,7 +102,7 @@
                 </button>
             </div>
             <div class="ai-chat-disclaimer">
-                Didukung Gemini AI &middot; Mengacu pada panduan resmi IT {{ config('helpdesk.organization_short') }}
+                Bisa baca foto error &middot; Didukung Gemini AI {{ config('helpdesk.organization_short') }}
             </div>
         </form>
     </section>
