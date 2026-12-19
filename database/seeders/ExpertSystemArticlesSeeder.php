@@ -64,7 +64,7 @@ class ExpertSystemArticlesSeeder extends Seeder
                     <h3>4. Bersihkan Sensor Celah dari Sisa Lem</h3>
                     <p>Gunakan kuas kecil untuk membersihkan debu perekat label yang sering menutupi sensor inframerah di bawah jalur kertas.</p>
                     <h3>5. Kapan Harus Menghubungi IT</h3>
-                    <p>Jika lampu printer berubah menjadi warna merah solid (error sensor) dan kalibrasi otomatis tidak merespons, hubungi IT Ext. 104.</p>
+                    <p>Jika lampu printer berubah menjadi warna merah solid (error sensor) dan kalibrasi otomatis tidak merespons, hubungi IT Ext. 307.</p>
                 ',
             ],
             [
@@ -234,7 +234,7 @@ class ExpertSystemArticlesSeeder extends Seeder
                     <h3>4. Cara Restart Komputer Tanpa Mouse</h3>
                     <p>Jika hanya mouse yang macet: tekan tombol <strong>Windows</strong> pada keyboard, gunakan tombol panah untuk memilih Power &gt; Restart, atau tekan kombinasi <strong>Alt + F4</strong> lalu tekan Enter.</p>
                     <h3>5. Kapan Harus Menghubungi IT</h3>
-                    <p>Jika seluruh port USB belakang tidak mengenali perangkat apa pun, hubungi tim IT Ext. 104 untuk penggantian keyboard/mouse cadangan.</p>
+                    <p>Jika seluruh port USB belakang tidak mengenali perangkat apa pun, hubungi tim IT Ext. 307 untuk penggantian keyboard/mouse cadangan.</p>
                 ',
             ],
             [
@@ -362,7 +362,7 @@ class ExpertSystemArticlesSeeder extends Seeder
                     <h3>4. Tes Koneksi ke Internet Luar</h3>
                     <p>Ketik: <code>ping 8.8.8.8</code> lalu tekan Enter. Jika tertulis <em>Request timed out</em>, berarti jaringan rumah sakit tidak memiliki akses ke internet publik.</p>
                     <h3>5. Sampaikan Hasil Tes ke Tim IT</h3>
-                    <p>Menyebutkan hasil tes ping (apakah putus di gateway atau di server) saat menghubungi IT Ext. 104 akan mempercepat penyelesaian kendala hingga 70%.</p>
+                    <p>Menyebutkan hasil tes ping (apakah putus di gateway atau di server) saat menghubungi IT Ext. 307 akan mempercepat penyelesaian kendala hingga 70%.</p>
                 ',
             ],
 
@@ -492,7 +492,7 @@ class ExpertSystemArticlesSeeder extends Seeder
                     <h3>4. Scan Lembar Barcode Factory Reset</h3>
                     <p>Jika scanner salah mode konfigurasi, scan barcode bertuliskan "Reset to Factory Default" pada lembar panduan bawaan scanner (biasanya disimpan di laci loket pendaftaran).</p>
                     <h3>5. Kapan Harus Menghubungi IT</h3>
-                    <p>Jika sinar laser pemindai tidak keluar atau kabel scanner melingkar mengalami kerusakan fisik/terkelupas, hubungi IT Ext. 104.</p>
+                    <p>Jika sinar laser pemindai tidak keluar atau kabel scanner melingkar mengalami kerusakan fisik/terkelupas, hubungi IT Ext. 307.</p>
                 ',
             ],
             [
