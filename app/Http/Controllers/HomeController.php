@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Article;
+use App\Models\ArticleRating;
 use App\Models\Category;
 use Illuminate\View\View;
 
@@ -30,7 +31,16 @@ class HomeController extends Controller
             ->get();
 
         $totalArticles = Article::published()->count();
+        $totalCategories = $categories->count();
+        $helpfulCount = ArticleRating::where('helpful', true)->count();
 
-        return view('home.index', compact('recentArticles', 'popularArticles', 'categories', 'totalArticles'));
+        return view('home.index', compact(
+            'recentArticles',
+            'popularArticles',
+            'categories',
+            'totalArticles',
+            'totalCategories',
+            'helpfulCount'
+        ));
     }
 }

@@ -234,8 +234,8 @@ mark {
    ============================================================ */
 .navbar-rs {
     background: var(--rs-surface);
-    border-bottom: 1px solid var(--rs-border);
-    min-height: 64px;
+    border-bottom: 1px solid #eef2f6;
+    min-height: 70px;
     padding: 0 0;
 }
 
@@ -243,6 +243,7 @@ mark {
     color: var(--rs-text);
     font-weight: 700;
     padding: 0.5rem 0;
+    gap: 0.65rem;
 }
 
 .navbar-rs .navbar-brand:hover {
@@ -262,10 +263,59 @@ mark {
     flex-shrink: 0;
 }
 
+.brand-mark-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 999px;
+    border: 1.5px solid var(--rs-primary-100);
+    background: var(--rs-primary-050);
+    color: #1d4ed8;
+}
+
+.brand-stack {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.18;
+}
+
+.brand-title {
+    font-size: 1rem;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.015em;
+}
+
+.brand-subtitle {
+    font-size: 0.74rem;
+    font-weight: 400;
+    color: #64748b;
+    margin-top: 1px;
+}
+
+.navbar-search-icon-btn {
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--rs-border);
+    border-radius: 9px;
+    background: var(--rs-bg);
+    color: #475569;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.navbar-search-icon-btn:hover {
+    border-color: var(--rs-primary);
+    color: var(--rs-primary);
+    background: var(--rs-surface);
+}
+
 .navbar-rs .nav-link {
-    color: var(--rs-secondary);
+    color: #334155;
     font-weight: 500;
-    font-size: 0.95rem;
+    font-size: 0.92rem;
 }
 
 .navbar-rs .nav-link:hover {
@@ -351,8 +401,175 @@ mark {
 }
 
 /* ============================================================
-   HERO (PUBLIC)
+   HERO (PUBLIC - SPLIT 2-COLUMN)
    ============================================================ */
+.hero-split {
+    background: var(--rs-surface);
+    border-bottom: 1px solid var(--rs-border);
+    padding: 3.75rem 0 4rem;
+}
+
+.hero-split-copy h1 {
+    font-size: clamp(2.05rem, 3.6vw, 2.85rem);
+    font-weight: 800;
+    line-height: 1.14;
+    letter-spacing: -0.025em;
+    color: #0f172a;
+    margin-bottom: 1.1rem;
+}
+
+.hero-split-desc {
+    color: #64748b;
+    font-size: 0.98rem;
+    line-height: 1.68;
+    max-width: 560px;
+    margin-bottom: 1.65rem;
+}
+
+.hero-split-form {
+    max-width: 580px;
+}
+
+.hero-split-search-row {
+    display: flex;
+    align-items: stretch;
+    gap: 0.65rem;
+}
+
+.hero-split-input-box {
+    flex: 1;
+    min-width: 0;
+    min-height: 48px !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 9px !important;
+    background: #ffffff !important;
+    padding: 0 0.95rem !important;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.hero-split-input-box:focus-within {
+    border-color: #1d4ed8 !important;
+    box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12) !important;
+}
+
+.hero-split-input-box .search-hero-input {
+    flex: 1;
+    min-width: 0;
+    height: 46px;
+    border: 0;
+    background: transparent;
+    padding: 0;
+    font-size: 0.9rem;
+    color: var(--rs-text);
+    outline: none;
+    box-shadow: none;
+}
+
+.hero-split-input-box .search-hero-input::placeholder {
+    color: #94a3b8;
+}
+
+.hero-split-submit {
+    min-height: 48px;
+    padding: 0 1.45rem;
+    border-radius: 9px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    background-color: #1d4ed8;
+    border-color: #1d4ed8;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.hero-split-submit:hover,
+.hero-split-submit:focus {
+    background-color: #1e40af;
+    border-color: #1e40af;
+}
+
+.hero-ai-link {
+    margin-top: 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    border: 0;
+    background: transparent;
+    padding: 0;
+    color: #1d4ed8;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+    transition: color 0.15s ease;
+}
+
+.hero-ai-link:hover {
+    color: #1e3a8a;
+    text-decoration: underline;
+}
+
+.hero-ai-link svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+}
+
+.hero-split-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    max-width: 560px;
+    margin-top: 1.75rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #f1f5f9;
+}
+
+.hero-stat-value {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+}
+
+.hero-stat-label {
+    font-size: 0.78rem;
+    color: #64748b;
+    margin-top: 0.25rem;
+}
+
+.hero-split-media {
+    border-radius: 18px;
+    overflow: hidden;
+    background: #e2e8f0;
+    box-shadow: 0 16px 36px rgba(15, 23, 42, 0.08), 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.hero-split-img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: center;
+}
+
+.article-section-alt {
+    background: var(--rs-bg) !important;
+    border-top: 0 !important;
+}
+
+.category-section-surface {
+    background: var(--rs-surface) !important;
+}
+
+.usage-guide-alt {
+    background: var(--rs-bg) !important;
+    border-bottom: 0 !important;
+    padding: 3.5rem 0 4rem !important;
+}
+
 .hero-enterprise {
     background: linear-gradient(180deg, var(--rs-bg-alt) 0%, var(--rs-hero-grad-end) 100%);
     border-bottom: 1px solid var(--rs-border);
@@ -2009,6 +2226,39 @@ mark {
 }
 
 @media (max-width: 767.98px) {
+    .hero-split {
+        padding: 2rem 0 2.25rem;
+    }
+
+    .hero-split-copy h1 {
+        font-size: 1.7rem;
+        line-height: 1.2;
+        margin-bottom: 0.75rem;
+    }
+
+    .hero-split-desc {
+        font-size: 0.9rem;
+        margin-bottom: 1.25rem;
+    }
+
+    .hero-split-search-row {
+        flex-direction: column;
+    }
+
+    .hero-split-submit {
+        width: 100%;
+    }
+
+    .hero-split-stats {
+        gap: 0.75rem;
+        margin-top: 1.35rem;
+        padding-top: 1.15rem;
+    }
+
+    .hero-stat-value {
+        font-size: 1.4rem;
+    }
+
     .hero-enterprise {
         padding: 2.25rem 0 1.75rem;
     }

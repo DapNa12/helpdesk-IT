@@ -15,6 +15,7 @@ return [
     'support_phone_link' => env('HELPDESK_SUPPORT_PHONE_LINK', 'tel:104'),
     'support_phone_label' => env('HELPDESK_SUPPORT_PHONE_LABEL', 'Ext. 104'),
     'support_wa' => env('HELPDESK_SUPPORT_WA', '0812-3456-7890'),
+    'hero_image' => env('HELPDESK_HERO_IMAGE', 'images/rs-melati.jpg'),
     'admin' => [
         'username' => env('HELPDESK_ADMIN_USERNAME', 'ADM001'),
         'name' => env('HELPDESK_ADMIN_NAME', 'Admin IT'),

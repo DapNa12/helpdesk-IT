@@ -750,5 +750,11 @@ function initAiChat() {
         });
     });
 
+    document.querySelectorAll('[data-open-ai-chat]').forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+            setOpen(true, true);
+        });
+    });
+
     restoreState();
 }

@@ -4,51 +4,128 @@
 @section('meta_description', 'Panduan perbaikan mandiri kendala komputer, printer macet, jaringan, dan aplikasi '.config('helpdesk.organization_short').' saat tim IT sedang di lapangan.')
 
 @section('content')
-    <section class="hero-enterprise">
+    <section class="hero-split">
         <div class="container">
-            <div class="row justify-content-center">
-                <div class="col-lg-9 col-xl-8 text-center hero-centered">
-                    <div class="hero-eyebrow">
-                        <x-icon name="shield-check" /> Panduan Mandiri &amp; Cepat
-                    </div>
-                    <h1>Pusat Panduan Mandiri Kendala IT {{ config('helpdesk.organization_short') }}</h1>
-                    <p class="lead mx-auto">
-                        Solusi praktis perbaiki kendala komputer, printer macet, dan jaringan secara mandiri saat tim IT sedang menangani kendala lain di lapangan.
-                    </p>
+            <div class="row align-items-center g-4 g-lg-5">
+                <div class="col-lg-7">
+                    <div class="hero-split-copy">
+                        <h1>
+                            Layanan Panduan Mandiri IT<br>
+                            {{ config('helpdesk.organization') }}
+                        </h1>
+                        <p class="hero-split-desc">
+                            Mengalami kendala perangkat di lingkungan {{ config('helpdesk.organization_short') }}? Telusuri daftar panduan perbaikan mandiri perangkat IT berdasarkan gejala kerusakan, kategori alat, atau kata kunci kendala.
+                        </p>
 
-                    <div class="search-module search-module-centered text-start mb-3 position-relative">
-                        <div class="search-module-label"><x-icon name="search" /> Cari Kendala Yang Anda Alami</div>
-                        <form action="{{ route('articles.index') }}" method="GET" role="search">
-                            <div class="search-hero-field">
-                                <x-icon name="search" class="search-hero-icon" />
-                                <label for="hero-search" class="visually-hidden">Cari kendala yang dialami</label>
-                                <input type="text" id="hero-search" name="q" class="search-hero-input" maxlength="120"
-                                       placeholder="Ketik kendala (misal: kertas macet, wifi putus)..." aria-label="Cari kendala yang dialami"
-                                       autocomplete="off" data-live-search>
-                                <button type="submit" class="btn btn-primary search-hero-btn">Cari Solusi</button>
+                        <form action="{{ route('articles.index') }}" method="GET" role="search" class="hero-split-form">
+                            <label for="hero-search" class="visually-hidden">Cari Kendala Yang Anda Alami</label>
+                            <div class="hero-split-search-row">
+                                <div class="search-hero-field hero-split-input-box position-relative">
+                                    <x-icon name="search" class="search-hero-icon" />
+                                    <input type="text"
+                                           id="hero-search"
+                                           name="q"
+                                           class="search-hero-input"
+                                           maxlength="120"
+                                           placeholder="Masukkan kata kunci kendala, perangkat, atau kategori..."
+                                           aria-label="Cari Kendala Yang Anda Alami"
+                                           autocomplete="off"
+                                           data-live-search>
+                                </div>
+                                <button type="submit" class="btn btn-primary hero-split-submit">Cari Panduan</button>
                             </div>
                         </form>
-                        <div class="example-keywords mt-3">
-                            <span class="small text-muted me-1 align-self-center">Sering dicari:</span>
-                            @foreach (['kertas macet', 'printer mati', 'wifi putus', 'komputer lemot', 'simrs error'] as $suggestion)
-                                <a href="{{ route('articles.index', ['q' => $suggestion]) }}" class="example-keyword text-decoration-none">{{ $suggestion }}</a>
-                            @endforeach
+
+                        <div class="mt-2.5">
+                            <button type="button" class="hero-ai-link" data-open-ai-chat>
+                                <x-icon name="sparkles" />
+                                <span>Tanya kendala langsung dengan Asisten AI {{ config('helpdesk.brand_name') }}</span>
+                            </button>
+                        </div>
+
+                        <div class="hero-split-stats">
+                            <div class="hero-stat-item">
+                                <div class="hero-stat-value">{{ number_format($totalArticles, 0, ',', '.') }}</div>
+                                <div class="hero-stat-label">Panduan tersedia</div>
+                            </div>
+                            <div class="hero-stat-item">
+                                <div class="hero-stat-value">{{ number_format($totalCategories, 0, ',', '.') }}</div>
+                                <div class="hero-stat-label">Kategori perangkat</div>
+                            </div>
+                            <div class="hero-stat-item">
+                                <div class="hero-stat-value">{{ number_format($helpfulCount, 0, ',', '.') }}</div>
+                                <div class="hero-stat-label">Terbantu mandiri</div>
+                            </div>
                         </div>
                     </div>
+                </div>
 
-                    <div class="hero-foot d-flex align-items-center justify-content-center flex-wrap gap-2">
-                        <span class="badge bg-success-subtle text-success-emphasis border border-success-subtle py-1 px-2.5 rounded-pill fw-semibold">
-                            <x-icon name="circle-check" class="me-1" /> Tanpa Perlu Login &mdash; Langsung Pakai
-                        </span>
-                        <span class="text-muted small">&bull; {{ number_format($totalArticles, 0, ',', '.') }} panduan siap membantu Anda</span>
+                <div class="col-lg-5">
+                    <div class="hero-split-media">
+                        <img src="{{ asset(config('helpdesk.hero_image', 'images/rs-melati.jpg')) }}"
+                             alt="Gedung {{ config('helpdesk.organization') }}"
+                             class="hero-split-img"
+                             loading="eager"
+                             decoding="async">
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Kategori Perangkat (Ditaruh tepat setelah Hero agar staf langsung bisa klik jenis alat yang bermasalah) -->
-    <section class="category-section">
+    <!-- Panduan Terbaru & Terpopuler -->
+    <section class="article-section article-section-alt" id="panduan-terbaru">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-8">
+                    <div class="section-head">
+                        <div>
+                            <h2>Panduan Perbaikan Terbaru <span class="section-sub">Solusi kendala teknis terbaru yang dirilis oleh tim IT {{ config('helpdesk.organization_short') }}.</span></h2>
+                        </div>
+                        <a href="{{ route('articles.index') }}" class="section-link">Lihat semua <x-icon name="arrow-right" /></a>
+                    </div>
+                    <div class="article-list d-flex flex-column">
+                        @forelse ($recentArticles as $article)
+                            <x-article-row :article="$article" />
+                        @empty
+                            <x-empty-state icon="file-text" title="Belum ada artikel" description="Panduan belum tersedia. Tim IT akan segera menambahkannya." />
+                        @endforelse
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    @if ($popularArticles->isNotEmpty())
+                        <div class="card kb-aside-card">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center gap-2 mb-3">
+                                    <x-icon name="flame" class="text-danger" />
+                                    <h2 class="h6 fw-bold mb-0">Paling Sering Terjadi</h2>
+                                </div>
+                                <div class="d-flex flex-column">
+                                    @foreach ($popularArticles as $index => $article)
+                                        <a href="{{ route('articles.show', $article->slug) }}" class="text-decoration-none py-2 {{ ! $loop->last ? 'border-bottom' : '' }}">
+                                            <div class="d-flex align-items-center gap-3">
+                                                <span class="fw-bold {{ $index < 3 ? 'text-primary' : 'text-secondary' }}" style="font-size: 0.9rem;">
+                                                    {{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}
+                                                </span>
+                                                <span class="fw-semibold small text-dark" style="line-height: 1.4;">{{ $article->title }}</span>
+                                            </div>
+                                            <div class="d-flex align-items-center gap-2 text-muted small ps-4 ms-4 mt-1">
+                                                <x-icon name="eye" />
+                                                {{ number_format($article->views_count, 0, ',', '.') }} kali dibaca
+                                            </div>
+                                        </a>
+                                    @endforeach
+                                </div>
+                            </div>
+                        </div>
+                    @endif
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kategori Perangkat -->
+    <section class="category-section category-section-surface" id="kategori-perangkat">
         <div class="container">
             <div class="section-head">
                 <div>
@@ -99,8 +176,8 @@
         </div>
     </section>
 
-    <!-- Alur Perbaikan Mandiri (3 Langkah Ringkas & Praktis) -->
-    <section class="usage-guide">
+    <!-- Alur Perbaikan Mandiri & Kontak Bantuan -->
+    <section class="usage-guide usage-guide-alt" id="alur-praktis">
         <div class="container">
             <div class="usage-guide-head">
                 <div>
@@ -111,7 +188,7 @@
             </div>
             <div class="row g-3">
                 <div class="col-md-4">
-                    <div class="usage-step">
+                    <div class="usage-step bg-white">
                         <span class="usage-step-number" aria-hidden="true">01</span>
                         <span class="usage-step-icon"><x-icon name="search" /></span>
                         <div>
@@ -121,7 +198,7 @@
                     </div>
                 </div>
                 <div class="col-md-4">
-                    <div class="usage-step">
+                    <div class="usage-step bg-white">
                         <span class="usage-step-number" aria-hidden="true">02</span>
                         <span class="usage-step-icon"><x-icon name="book-open" /></span>
                         <div>
@@ -131,7 +208,7 @@
                     </div>
                 </div>
                 <div class="col-md-4">
-                    <div class="usage-step">
+                    <div class="usage-step bg-white">
                         <span class="usage-step-number" aria-hidden="true">03</span>
                         <span class="usage-step-icon"><x-icon name="circle-check" /></span>
                         <div>
@@ -141,61 +218,8 @@
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
 
-    <!-- Artikel Terbaru & Terpopuler -->
-    <section class="article-section">
-        <div class="container">
-            <div class="row g-5">
-                <div class="col-lg-8">
-                    <div class="section-head">
-                        <div>
-                            <div class="section-kicker">Panduan Terbaru</div>
-                            <h2>Panduan yang Baru Ditambahkan <span class="section-sub">Solusi kendala teknis terbaru yang dirilis oleh tim IT {{ config('helpdesk.organization_short') }}.</span></h2>
-                        </div>
-                        <a href="{{ route('articles.index') }}" class="section-link">Lihat semua <x-icon name="arrow-right" /></a>
-                    </div>
-                    <div class="article-list d-flex flex-column">
-                        @forelse ($recentArticles as $article)
-                            <x-article-row :article="$article" />
-                        @empty
-                            <x-empty-state icon="file-text" title="Belum ada artikel" description="Panduan belum tersedia. Tim IT akan segera menambahkannya." />
-                        @endforelse
-                    </div>
-                </div>
-                <div class="col-lg-4">
-                    @if ($popularArticles->isNotEmpty())
-                        <div class="card kb-aside-card">
-                            <div class="card-body">
-                                <div class="d-flex align-items-center gap-2 mb-3">
-                                    <x-icon name="flame" class="text-danger" />
-                                    <h2 class="h6 fw-bold mb-0">Paling Sering Terjadi</h2>
-                                </div>
-                                <div class="d-flex flex-column">
-                                    @foreach ($popularArticles as $index => $article)
-                                        <a href="{{ route('articles.show', $article->slug) }}" class="text-decoration-none py-2 {{ ! $loop->last ? 'border-bottom' : '' }}">
-                                            <div class="d-flex align-items-center gap-3">
-                                                <span class="fw-bold {{ $index < 3 ? 'text-primary' : 'text-secondary' }}" style="font-size: 0.9rem;">
-                                                    {{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}
-                                                </span>
-                                                <span class="fw-semibold small text-dark" style="line-height: 1.4;">{{ $article->title }}</span>
-                                            </div>
-                                            <div class="d-flex align-items-center gap-2 text-muted small ps-4 ms-4 mt-1">
-                                                <x-icon name="eye" />
-                                                {{ number_format($article->views_count, 0, ',', '.') }} kali dibaca
-                                            </div>
-                                        </a>
-                                    @endforeach
-                                </div>
-                            </div>
-                        </div>
-                    @endif
-                </div>
-            </div>
-
-            <!-- Bantuan Darurat / Ekstensi IT jika tutorial belum menyelesaikan masalah -->
-            <div class="help-cta-inner mt-5">
+            <div class="help-cta-inner mt-5" id="bantuan-it">
                 <span class="help-cta-icon"><x-icon name="phone-call" /></span>
                 <div class="help-cta-copy">
                     <h2>Sudah coba panduan tapi kendala belum selesai?</h2>

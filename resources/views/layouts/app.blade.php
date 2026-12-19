@@ -28,9 +28,12 @@
 
 <nav class="navbar navbar-expand-lg navbar-rs sticky-top">
     <div class="container">
-        <a class="navbar-brand d-flex align-items-center gap-2" href="{{ route('home') }}">
-            <span class="brand-mark"><x-icon name="monitor" /></span>
-            <span>{{ config('helpdesk.brand_name') }} <span class="brand-note fw-normal text-secondary">{{ config('helpdesk.organization_short') }}</span></span>
+        <a class="navbar-brand d-flex align-items-center gap-2.5" href="{{ route('home') }}">
+            <span class="brand-mark brand-mark-circle"><x-icon name="monitor" /></span>
+            <span class="brand-stack">
+                <span class="brand-title">{{ config('helpdesk.brand_name') }}</span>
+                <span class="brand-subtitle">{{ config('helpdesk.organization') }}</span>
+            </span>
         </a>
         <button class="btn btn-outline-secondary navbar-search-mobile d-lg-none d-inline-flex align-items-center justify-content-center" type="button" data-search-trigger
                 title="Buka pencarian (Ctrl+K)" aria-label="Buka pencarian">
@@ -41,17 +44,23 @@
             <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="mainNavbar">
-            <div class="search-pill-wrap py-2 py-lg-0 ms-lg-4 me-lg-auto">
-                <button type="button" class="search-pill border-0" data-search-trigger title="Buka pencarian (Ctrl+K)" aria-label="Buka pencarian, tekan Ctrl+K">
-                    <x-icon name="search" /><span class="search-pill-text">Cari panduan kendala&hellip;</span><kbd>Ctrl K</kbd>
-                </button>
-            </div>
-            <ul class="navbar-nav align-items-lg-center gap-lg-1">
+            <ul class="navbar-nav align-items-lg-center gap-lg-3 ms-lg-auto">
                 <li class="nav-item">
-                    <a class="nav-link {{ request()->routeIs('home') ? 'active-link' : '' }}" href="{{ route('home') }}" @if (request()->routeIs('home')) aria-current="page" @endif>Beranda</a>
+                    <a class="nav-link {{ request()->routeIs('articles.*') ? 'active-link' : '' }}" href="{{ route('articles.index') }}" @if (request()->routeIs('articles.*')) aria-current="page" @endif>Katalog Panduan</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link {{ request()->routeIs('articles.*') ? 'active-link' : '' }}" href="{{ route('articles.index') }}" @if (request()->routeIs('articles.*')) aria-current="page" @endif>Artikel</a>
+                    <a class="nav-link" href="{{ route('home') }}#alur-praktis">Prosedur</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route('home') }}#kategori-perangkat">Kategori</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route('home') }}#bantuan-it">Bantuan</a>
+                </li>
+                <li class="nav-item d-none d-lg-flex align-items-center">
+                    <button type="button" class="navbar-search-icon-btn" data-search-trigger title="Buka pencarian (Ctrl+K)" aria-label="Buka pencarian, tekan Ctrl+K">
+                        <x-icon name="search" />
+                    </button>
                 </li>
 
                 @auth
