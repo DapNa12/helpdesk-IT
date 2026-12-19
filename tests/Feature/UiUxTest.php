@@ -195,4 +195,14 @@ class UiUxTest extends TestCase
         $this->assertNotNull($form);
         $this->assertSame(0, $xpath->query('//form//form')->length);
     }
+
+    public function test_custom_404_page_renders_friendly_illustration_and_home_button(): void
+    {
+        $this->get('/alamat-halaman-tidak-ada-404')
+            ->assertNotFound()
+            ->assertSee('Uppss!!! Alamat yang Anda tuju tidak ditemukan')
+            ->assertSee('Mohon periksa kembali URL yang Anda ketikkan atau mohon hubungi administrator.')
+            ->assertSee('Kembali ke Beranda')
+            ->assertSee('images/404-ufo.jpg', false);
+    }
 }
